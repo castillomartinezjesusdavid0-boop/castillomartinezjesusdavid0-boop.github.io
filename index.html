@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jesús David Castillo — Video con IA, clips y automatización</title>
+<meta name="description" content="Portafolio de Jesús David Castillo: anuncios UGC con IA para e-commerce, clips verticales automáticos y automatización con n8n. Remoto desde Colombia (GMT-5).">
+<meta property="og:title" content="Jesús David Castillo — AI video, short-form clips & automation">
+<meta property="og:description" content="AI UGC ads for e-commerce, automatic vertical clips and n8n automation. Remote from Colombia (GMT-5).">
+<meta property="og:image" content="media/ugc/ipl_v1.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c6f432'/><text x='50' y='67' font-size='52' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23111'>JC</text></svg>">
+<style>
+  :root{
+    --bg:#0e0f11; --panel:#16181c; --panel2:#1d2026; --line:#2a2e36;
+    --text:#eceef1; --muted:#a3a9b4; --accent:#c6f432; --accent-ink:#111;
+    --radius:16px; --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  img,video{display:block;max-width:100%}
+  html[data-lang="es"] [lang="en"]{display:none!important}
+  html[data-lang="en"] [lang="es"]{display:none!important}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(14,15,17,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
+  .brand{font-weight:700;letter-spacing:-.01em;color:var(--text);text-decoration:none;white-space:nowrap}
+  nav.links{display:flex;gap:16px;margin-left:auto;font-size:14px}
+  nav.links a{color:var(--muted);text-decoration:none}
+  nav.links a:hover{color:var(--text)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+  .lang button{background:none;border:0;color:var(--muted);font:600 13px/1 inherit;padding:8px 11px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  @media (max-width:760px){nav.links{display:none}.lang{margin-left:auto}}
+
+  .hero{padding:72px 0 40px}
+  .eyebrow{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 14px}
+  h1{font-size:clamp(34px,5.6vw,60px);line-height:1.05;letter-spacing:-.025em;margin:0 0 18px;max-width:900px}
+  .lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:760px;margin:0 0 28px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--text);background:var(--panel)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .btn:hover{filter:brightness(1.08)}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .chip{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.1;margin:0 0 10px}
+  .sub{color:var(--muted);max-width:780px;margin:0 0 28px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 28px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .stat b{display:block;font-size:26px;letter-spacing:-.02em}
+  .stat span{color:var(--muted);font-size:14px}
+
+  .grid-ugc{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+  .vcard{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .vcard video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+  .vcard figcaption{padding:10px 12px 12px;font-size:14px}
+  .vcard figcaption small{display:block;color:var(--muted);font-size:12.5px}
+  .tag{display:inline-block;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+  @media (max-width:860px){.cols{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h3{margin:0 0 10px;font-size:19px}
+  .card p{margin:0 0 10px;color:var(--muted)}
+  .card ul{margin:0;padding-left:20px;color:var(--muted)}
+  .card li{margin:4px 0}
+  .card li b{color:var(--text);font-weight:600}
+
+  .beats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 4px}
+  @media (max-width:600px){.beats{grid-template-columns:1fr 1fr}}
+  .beat{background:var(--panel2);border-radius:10px;padding:10px;font-size:13px}
+  .beat b{display:block;color:var(--accent);font-size:12px}
+
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:6px 0 28px}
+  .step{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;position:relative}
+  .step b{display:block;font-size:15px;margin-bottom:4px}
+  .step span{color:var(--muted)}
+  .step .n{position:absolute;top:10px;right:12px;color:var(--accent);font-weight:700;font-size:13px}
+
+  pre{background:#0a0b0d;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfd6e0;margin:0}
+  .focus-media{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:22px}
+  @media (max-width:760px){.focus-media{grid-template-columns:1fr}}
+  .focus-media img,.focus-media video{border-radius:12px;border:1px solid var(--line);width:100%;height:100%;object-fit:cover;background:#000}
+
+  .tools{display:flex;flex-wrap:wrap;gap:8px}
+  .tools span{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+  footer{padding:56px 0 70px;border-top:1px solid var(--line)}
+  footer p{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Jesús David Castillo</a>
+    <nav class="links">
+      <a href="#ugc"><span lang="es">Anuncios UGC</span><span lang="en">UGC ads</span></a>
+      <a href="#corto"><span lang="es">Clips automáticos</span><span lang="en">Auto clips</span></a>
+      <a href="#n8n">n8n</a>
+      <a href="#focuslab">FocusLab</a>
+      <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set="es" aria-pressed="true">ES</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow"><span lang="es">Remoto · Colombia (GMT-5)</span><span lang="en">Remote · Colombia (GMT-5)</span></p>
+    <h1>
+      <span lang="es">Video con IA para e-commerce, clips verticales y automatización de contenido.</span>
+      <span lang="en">AI video for e-commerce, vertical clips and content automation.</span>
+    </h1>
+    <p class="lead">
+      <span lang="es">Produzco anuncios UGC con IA, convierto videos largos en clips para TikTok, Reels y Shorts, y construyo flujos que automatizan la producción y la publicación. Trabajo por entregables, de forma asíncrona y con entregas rápidas.</span>
+      <span lang="en">I produce AI UGC ads, turn long videos into clips for TikTok, Reels and Shorts, and build workflows that automate production and publishing. I work async, by deliverables, with fast turnaround.</span>
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#ugc"><span lang="es">Ver anuncios</span><span lang="en">See the ads</span> ↓</a>
+      <a class="btn" href="cv/CV_Jesus_Castillo_ES.pdf" lang="es" download>Descargar CV (PDF)</a>
+      <a class="btn" href="cv/CV_Jesus_Castillo_EN.pdf" lang="en" download>Download CV (PDF)</a>
+      <a class="btn" href="mailto:castillomartinezjesusdavid0@gmail.com">castillomartinezjesusdavid0@gmail.com</a>
+    </div>
+    <div class="facts">
+      <span class="chip">Higgsfield</span><span class="chip">ElevenLabs</span><span class="chip">CapCut</span><span class="chip">n8n</span><span class="chip">Claude Code</span>
+      <span class="chip"><span lang="es">Español nativo · Inglés B1–B2 (TOEFL ITP 520)</span><span lang="en">Native Spanish · English B1–B2 (TOEFL ITP 520)</span></span>
+    </div>
+  </div>
+
+  <!-- UGC -->
+  <section id="ugc">
+    <div class="wrap">
+      <p class="eyebrow">01</p>
+      <h2><span lang="es">Anuncios UGC con IA para e-commerce</span><span lang="en">AI UGC ads for e-commerce</span></h2>
+      <p class="sub">
+        <span lang="es">Anuncios verticales de 15 segundos para productos de belleza, bienestar y hogar, pensados para Meta e Instagram y TikTok en Colombia. Los produje con una receta propia y repetible: misma creadora virtual en todos los anuncios, guion de respuesta directa y audio trabajado aparte para que el español suene natural.</span>
+        <span lang="en">15-second vertical ads for beauty, wellness and home products, made for Meta/Instagram and TikTok in Colombia. Produced with my own repeatable recipe: the same virtual creator across every ad, a direct-response script, and audio handled separately so the Spanish sounds natural.</span>
+      </p>
+      <div class="stats">
+        <div class="stat"><b>12</b><span lang="es">anuncios terminados</span><span lang="en">finished ads</span></div>
+        <div class="stat"><b>11</b><span lang="es">productos</span><span lang="en">products</span></div>
+        <div class="stat"><b>15 s · 9:16</b><span lang="es">formato Reels / TikTok</span><span lang="en">Reels / TikTok format</span></div>
+        <div class="stat"><b>v1 → v2</b><span lang="es">variantes para comparar</span><span lang="en">variants to compare</span></div>
+      </div>
+
+      <div class="grid-ugc">
+        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/ipl_v1.jpg" src="media/ugc/ipl_v1.mp4"></video><figcaption><span lang="es">Depiladora IPL</span><span lang="en">IPL hair remover</span><small lang="es">Belleza</small><small lang="en">Beauty</small></figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/masajeador_v1.jpg" src="media/ugc/masajeador_v1.mp4"></video><figcaption><span lang="es">Masajeador cervical</span><span lang="en">Neck massager</span><small lang="es">Bienestar</small><small lang="en">Wellness</small></figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/almohada_ugc_v2.jpg" src="media/ugc/almohada_ugc_v2.mp4"></video><figcaption><span lang="es">Almohada ergonómica</span><span lang="en">Ergonomic pillow</span><span class="tag">v2</span><small lang="es">Descanso · versión mejorada</small><small lang="en">Sleep · improved version</small></figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/almohada_ugc_v1.jpg" src="media/ugc/almohada_ugc_v1.mp4"></video><figcaption><span lang="es">Almohada ergonómica</span><span lang="en">Ergonomic pillow</span><span class="tag">v1</span><small lang="es">Descanso · primera versión</small><small lang="en">Sleep · first version</small></figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/pore_vacuum_v1.jpg" src="media/ugc/pore_vacuum_v1.mp4"></video><figcaption><span lang="es">Limpiador de poros</span><span lang="en">Pore vacuum</span><small lang="es">Cuidado de la piel</small><small lang="en">Skincare</small></figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/moldeador_v1.jpg" src="media/ugc/moldeador_v1.mp4"></video><figcaption><span lang="es">Moldeador de cabello</span><span lang="en">Auto hair curler</span><small lang="es">Belleza</small><small lang="en">Beauty</small></figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/faja_v1.jpg" src="media/ugc/faja_v1.mp4"></video><figcaption><span lang="es">Faja moldeadora</span><span lang="en">Shaping girdle</span><small lang="es">Moda / bienestar</small><small lang="en">Fashion / wellness</small></figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/difusor_v1.jpg" src="media/ugc/difusor_v1.mp4"></video><figcaption><span lang="es">Difusor de aromas</span><span lang="en">Aroma diffuser</span><small lang="es">Hogar</small><small lang="en">Home</small></figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/luna_v1.jpg" src="media/ugc/luna_v1.mp4"></video><figcaption><span lang="es">Lámpara luna</span><span lang="en">Moon lamp</span><small lang="es">Hogar / regalo</small><small lang="en">Home / gift</small></figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/removedor_v1.jpg" src="media/ugc/removedor_v1.mp4"></video><figcaption><span lang="es">Removedor de pelusas</span><span lang="en">Lint remover</span><small lang="es">Hogar</small><small lang="en">Home</small></figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/cortaunas_v2.jpg" src="media/ugc/cortaunas_v2.mp4"></video><figcaption><span lang="es">Cortaúñas con recolector</span><span lang="en">Nail clipper with catcher</span><span class="tag">v2</span><small lang="es">Cuidado personal</small><small lang="en">Personal care</small></figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/cortaunas_v1.jpg" src="media/ugc/cortaunas_v1.mp4"></video><figcaption><span lang="es">Cortaúñas con recolector</span><span lang="en">Nail clipper with catcher</span><span class="tag">v1</span><small lang="es">Cuidado personal</small><small lang="en">Personal care</small></figcaption></figure>
+      </div>
+
+      <div class="cols">
+        <div class="card">
+          <h3><span lang="es">Guion de respuesta directa en 5 tiempos</span><span lang="en">5-beat direct-response script</span></h3>
+          <p><span lang="es">Cada anuncio sigue la estructura problema → agitación → solución, con el producto en cámara al cierre.</span><span lang="en">Every ad follows problem → agitate → solve, with the product on camera at the close.</span></p>
+          <div class="beats">
+            <div class="beat"><b>0–2 s</b>Hook</div>
+            <div class="beat"><b>2–5 s</b><span lang="es">Agitar el dolor</span><span lang="en">Agitate</span></div>
+            <div class="beat"><b>5–9 s</b><span lang="es">Solución</span><span lang="en">Solve</span></div>
+            <div class="beat"><b>9–12 s</b><span lang="es">Resultado</span><span lang="en">Result</span></div>
+            <div class="beat"><b>12–15 s</b>CTA</div>
+          </div>
+        </div>
+        <div class="card">
+          <h3><span lang="es">Cómo los produzco</span><span lang="en">How I produce them</span></h3>
+          <ul>
+            <li lang="es"><b>Higgsfield Marketing Studio</b> con una creadora virtual propia, la misma en todos los anuncios para que la marca se vea consistente.</li>
+            <li lang="en"><b>Higgsfield Marketing Studio</b> with my own custom virtual creator, the same in every ad so the brand stays consistent.</li>
+            <li lang="es"><b>Sin texto generado por la IA en pantalla</b>, que sale con errores: los subtítulos van después en CapCut.</li>
+            <li lang="en"><b>No AI-generated on-screen text</b> (it comes out misspelled): captions are added afterwards in CapCut.</li>
+            <li lang="es"><b>Voz en off aparte</b> (ElevenLabs o TTS), porque la voz del generador pronuncia mal palabras con ñ o h muda.</li>
+            <li lang="en"><b>Voice-over added separately</b> (ElevenLabs or TTS), because the generator's voice mispronounces Spanish words.</li>
+            <li lang="es"><b>Revisión antes de pautar</b> con el predictor de viralidad de Higgsfield (puntaje de hook y retención), y variantes v2 para comparar.</li>
+            <li lang="en"><b>Pre-launch check</b> with Higgsfield's virality predictor (hook and retention scores), plus v2 variants to compare.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORTO -->
+  <section id="corto">
+    <div class="wrap">
+      <p class="eyebrow">02</p>
+      <h2><span lang="es">Corto: clips verticales automáticos</span><span lang="en">Corto: automatic vertical clips</span></h2>
+      <p class="sub">
+        <span lang="es">Una app que construí (con Claude Code) y que convierte podcasts, entrevistas y streams largos en clips listos para TikTok, Reels y Shorts. La IA elige los mejores momentos, el encuadre sigue a quien habla y los subtítulos resaltan la palabra que se está diciendo. Todo se procesa en el Mac.</span>
+        <span lang="en">An app I built (with Claude Code) that turns long podcasts, interviews and streams into clips ready for TikTok, Reels and Shorts. AI picks the best moments, the framing follows whoever is speaking, and captions highlight the word being said. Everything runs locally on a Mac.</span>
+      </p>
+      <div class="flow">
+        <div class="step"><span class="n">1</span><b><span lang="es">Video largo</span><span lang="en">Long video</span></b><span lang="es">Enlace de YouTube, Twitch o Kick, o un archivo</span><span lang="en">YouTube, Twitch or Kick link, or a file</span></div>
+        <div class="step"><span class="n">2</span><b><span lang="es">Transcripción</span><span lang="en">Transcription</span></b><span lang="es">Whisper en local; un stream de 4 h en unos 20 min</span><span lang="en">Local Whisper; a 4-hour stream in ~20 min</span></div>
+        <div class="step"><span class="n">3</span><b><span lang="es">La IA elige</span><span lang="en">AI selects</span></b><span lang="es">Claude puntúa los momentos y escribe título y copy</span><span lang="en">Claude scores moments and writes title and caption</span></div>
+        <div class="step"><span class="n">4</span><b><span lang="es">Edición 9:16</span><span lang="en">9:16 edit</span></b><span lang="es">Sigue la cara de quien habla, pantalla dividida y subtítulos animados</span><span lang="en">Speaker face-tracking, split screen and animated captions</span></div>
+        <div class="step"><span class="n">5</span><b><span lang="es">Calendario</span><span lang="en">Scheduling</span></b><span lang="es">Cola por cuenta y nicho; n8n publica en TikTok, Instagram y Shorts</span><span lang="en">Queue per account and niche; n8n posts to TikTok, Instagram and Shorts</span></div>
+      </div>
+      <div class="cols" style="margin-top:0">
+        <div class="card">
+          <h3><span lang="es">Qué resuelve</span><span lang="en">What it solves</span></h3>
+          <ul>
+            <li lang="es"><b>Podcasts y entrevistas:</b> de un episodio completo a 5 clips o más, sin edición manual.</li>
+            <li lang="en"><b>Podcasts and interviews:</b> from a full episode to 5+ clips with no manual editing.</li>
+            <li lang="es"><b>Streams de juego:</b> facecam arriba y juego abajo, con el hook en la unión.</li>
+            <li lang="en"><b>Gaming streams:</b> facecam on top, gameplay below, hook at the seam.</li>
+            <li lang="es"><b>Directos en emisión:</b> graba, revisa cada 10 minutos y entrega cada clip unos 15–25 minutos después del momento.</li>
+            <li lang="en"><b>Live streams:</b> records, reviews every 10 minutes and delivers each clip about 15–25 minutes after the moment.</li>
+            <li lang="es"><b>Ajustes de marca:</b> fuente, colores, tamaño y altura de los subtítulos.</li>
+            <li lang="en"><b>Brand settings:</b> caption font, colors, size and position.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span lang="es">Stack</span><span lang="en">Stack</span></h3>
+          <p><span lang="es">Python, FFmpeg, Whisper (MLX), detección de caras, Claude (Sonnet propone, Opus elige), interfaz web y API HTTP con webhooks. Construida con Claude Code.</span><span lang="en">Python, FFmpeg, Whisper (MLX), face detection, Claude (Sonnet proposes, Opus picks), web UI and an HTTP API with webhooks. Built with Claude Code.</span></p>
+          <p><span lang="es">Solo se clipea contenido de creadores que lo permiten, y cada clip se revisa antes de publicarlo.</span><span lang="en">I only clip creators who allow it, and every clip is reviewed before posting.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- N8N -->
+  <section id="n8n">
+    <div class="wrap">
+      <p class="eyebrow">03</p>
+      <h2><span lang="es">Automatización con n8n</span><span lang="en">n8n automation</span></h2>
+      <p class="sub">
+        <span lang="es">Conecté Corto con n8n para que el contenido salga solo: n8n pide los clips por HTTP, recibe un webhook cuando están listos y publica a la hora programada. Hay reintentos, una clave para verificar el origen y control de duplicados.</span>
+        <span lang="en">I connected Corto to n8n so content ships on its own: n8n requests clips over HTTP, gets a webhook when they're ready and posts on schedule. There are retries, a secret header to verify the source and duplicate protection.</span>
+      </p>
+      <div class="cols" style="margin-top:0">
+        <pre>POST /api/v1/jobs
+{
+  "url": "https://youtu.be/…",
+  "max_clips": 5,
+  "min_score": 80,
+  "webhook_url": "https://n8n…/webhook/corto"
+}
+
+→ 202 { "job_id": "…" }
+→ webhook: job.completed
+   clips[]: video_url, youtube_title,
+            social_caption, viral_score</pre>
+        <div class="card">
+          <h3><span lang="es">Qué demuestra</span><span lang="en">What it shows</span></h3>
+          <ul>
+            <li lang="es"><b>Webhooks y APIs:</b> contrato JSON, estados del trabajo (en cola, procesando, completado, fallido) y callbacks.</li>
+            <li lang="en"><b>Webhooks and APIs:</b> JSON contract, job states (queued, processing, completed, failed) and callbacks.</li>
+            <li lang="es"><b>Publicación programada:</b> cuentas por nicho, horarios y reintentos por red sin duplicar publicaciones.</li>
+            <li lang="en"><b>Scheduled publishing:</b> accounts per niche, time slots and per-network retries without duplicate posts.</li>
+            <li lang="es"><b>Seguridad básica:</b> token Bearer, cabecera secreta y clave de idempotencia.</li>
+            <li lang="en"><b>Basic security:</b> Bearer token, secret header and idempotency key.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOCUSLAB -->
+  <section id="focuslab">
+    <div class="wrap">
+      <p class="eyebrow">04</p>
+      <h2><span lang="es">FocusLab: plataforma educativa con IA</span><span lang="en">FocusLab: AI-powered learning platform</span></h2>
+      <p class="sub">
+        <span lang="es">Una prueba vocacional de 12 días («¿Me gusta ser Personal Trainer?») con lecciones, videos, ejercicios interactivos y un Coach con voz e IA. Está diseñada para baja carga cognitiva: una sola tarea por pantalla e instrucciones en 3 pasos. El video tutorial lo produje con Remotion.</span>
+        <span lang="en">A 12-day career-discovery program ("Do I like being a Personal Trainer?") with lessons, videos, interactive exercises and an AI voice coach. Designed for low cognitive load: one task per screen and 3-step instructions. I produced the tutorial video with Remotion.</span>
+      </p>
+      <div class="cta"><a class="btn" href="https://focuslab-phi.vercel.app" target="_blank" rel="noopener"><span lang="es">Abrir la app</span><span lang="en">Open the app</span> ↗</a></div>
+      <div class="focus-media">
+        <video controls playsinline preload="none" poster="media/focuslab/tutorial.jpg" src="media/focuslab/tutorial.mp4"></video>
+        <img src="media/focuslab/movil.jpg" alt="FocusLab en el celular" loading="lazy">
+      </div>
+      <img src="media/focuslab/inicio.jpg" alt="FocusLab: plan de 2 semanas" loading="lazy" style="margin-top:14px;border-radius:12px;border:1px solid var(--line)">
+    </div>
+  </section>
+
+  <!-- COMO TRABAJO -->
+  <section id="trabajo">
+    <div class="wrap">
+      <h2><span lang="es">Cómo trabajo</span><span lang="en">How I work</span></h2>
+      <div class="cols" style="margin-top:18px">
+        <div class="card">
+          <ul>
+            <li lang="es"><b>Asíncrono:</b> brief por escrito, avances y entregas por Slack, Notion, Drive o correo.</li>
+            <li lang="en"><b>Async:</b> written brief, updates and delivery via Slack, Notion, Drive or email.</li>
+            <li lang="es"><b>Por lotes y con variantes:</b> varios hooks por concepto para que el equipo de pauta pueda probar.</li>
+            <li lang="en"><b>Batches with variants:</b> several hooks per concept so the media team can test.</li>
+            <li lang="es"><b>Revisión de calidad:</b> subtítulos sin errores, audio limpio y formatos por plataforma.</li>
+            <li lang="en"><b>Quality check:</b> error-free captions, clean audio and per-platform formats.</li>
+            <li lang="es"><b>IA donde ahorra tiempo</b>, con criterio humano en cada pieza que se entrega.</li>
+            <li lang="en"><b>AI where it saves time</b>, with human judgment on every deliverable.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span lang="es">Herramientas</span><span lang="en">Tools</span></h3>
+          <div class="tools">
+            <span>Higgsfield</span><span>ElevenLabs</span><span>CapCut</span><span>Canva</span><span>n8n</span><span>Claude Code</span><span>Whisper</span><span>FFmpeg</span><span>Remotion</span><span>Gemini</span><span>Webhooks / APIs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <h2><span lang="es">¿Hablamos por escrito?</span><span lang="en">Let's talk in writing</span></h2>
+    <p><span lang="es">Disponible para trabajo remoto de tiempo completo, medio tiempo o por proyecto. Respondo por correo.</span><span lang="en">Available for remote full-time, part-time or project work. I reply by email.</span></p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:castillomartinezjesusdavid0@gmail.com">castillomartinezjesusdavid0@gmail.com</a>
+      <a class="btn" href="cv/CV_Jesus_Castillo_ES.pdf" lang="es" download>CV (PDF)</a>
+      <a class="btn" href="cv/CV_Jesus_Castillo_EN.pdf" lang="en" download>CV (PDF)</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var root=document.documentElement;
+    function setLang(l){
+      root.setAttribute('data-lang',l); root.setAttribute('lang',l);
+      document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.set===l));});
+      try{localStorage.setItem('lang',l);}catch(e){}
+    }
+    var saved=null; try{saved=localStorage.getItem('lang');}catch(e){}
+    var q=new URLSearchParams(location.search).get('lang');
+    setLang(q==='en'||q==='es'?q:(saved||((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en')));
+    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set);});});
+    document.querySelectorAll('video').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('video').forEach(function(o){if(o!==v)o.pause();});});});
+  })();
+</script>
+</body>
+</html>
