@@ -2,106 +2,430 @@
 <html lang="es" data-lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jesús David Castillo — Video con IA, clips y automatización</title>
-<meta name="description" content="Portafolio de Jesús David Castillo: anuncios UGC con IA para e-commerce, clips verticales automáticos y automatización con n8n. Remoto desde Colombia (GMT-5).">
-<meta property="og:title" content="Jesús David Castillo — AI video, short-form clips & automation">
-<meta property="og:description" content="AI UGC ads for e-commerce, automatic vertical clips and n8n automation. Remote from Colombia (GMT-5).">
-<meta property="og:image" content="media/ugc/ipl_v1.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c6f432'/><text x='50' y='67' font-size='52' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23111'>JC</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jesús David Castillo — Anuncios UGC con IA, clips y automatización</title>
+<meta name="description" content="Portafolio de Jesús David Castillo: anuncios UGC con IA para e-commerce, clips verticales automáticos y automatización con n8n. Remoto, GMT-5.">
+<meta name="theme-color" content="#09090B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jesús David Castillo — AI UGC ads, short-form clips & automation">
+<meta property="og:description" content="AI UGC ads for e-commerce, automatic vertical clips and n8n automation. Remote, GMT-5.">
+<meta property="og:image" content="https://castillomartinezjesusdavid0-boop.github.io/media/ugc/ipl_v1.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2309090B'/><rect x='3' y='3' width='94' height='94' rx='21' fill='none' stroke='%23ffffff' stroke-opacity='.18' stroke-width='3'/><text x='50' y='64' font-size='42' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23FAFAFA'>JC</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/ugc/ipl_v1.jpg">
 <style>
-  :root{
-    --bg:#0e0f11; --panel:#16181c; --panel2:#1d2026; --line:#2a2e36;
-    --text:#eceef1; --muted:#a3a9b4; --accent:#c6f432; --accent-ink:#111;
-    --radius:16px; --max:1120px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent)}
-  img,video{display:block;max-width:100%}
-  html[data-lang="es"] [lang="en"]{display:none!important}
-  html[data-lang="en"] [lang="es"]{display:none!important}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-  header.top{position:sticky;top:0;z-index:10;background:rgba(14,15,17,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  header.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
-  .brand{font-weight:700;letter-spacing:-.01em;color:var(--text);text-decoration:none;white-space:nowrap}
-  nav.links{display:flex;gap:16px;margin-left:auto;font-size:14px}
-  nav.links a{color:var(--muted);text-decoration:none}
-  nav.links a:hover{color:var(--text)}
-  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
-  .lang button{background:none;border:0;color:var(--muted);font:600 13px/1 inherit;padding:8px 11px;cursor:pointer}
-  .lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-  @media (max-width:760px){nav.links{display:none}.lang{margin-left:auto}}
+:root{
+  --bg:#09090B; --s1:#111114; --s2:#16161A; --s3:#1C1C21;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14); --line3:rgba(255,255,255,.22);
+  --text:#FAFAFA; --muted:#A1A1AA; --dim:#71717A;
+  --accent:#34D399; --accent-soft:rgba(52,211,153,.12);
+  --display:"Plus Jakarta Sans",Inter,system-ui,sans-serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:18px; --r-sm:12px; --max:1180px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:rgba(255,255,255,.18)}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:8px}
+html[data-lang="es"] [lang="en"]{display:none!important}
+html[data-lang="en"] [lang="es"]{display:none!important}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  .hero{padding:72px 0 40px}
-  .eyebrow{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 14px}
-  h1{font-size:clamp(34px,5.6vw,60px);line-height:1.05;letter-spacing:-.025em;margin:0 0 18px;max-width:900px}
-  .lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:760px;margin:0 0 28px}
-  .cta{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--text);background:var(--panel)}
-  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-  .btn:hover{filter:brightness(1.08)}
-  .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-  .chip{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;border-bottom:1px solid transparent;transition:background .3s var(--ease),border-color .3s var(--ease)}
+.nav.scrolled{background:rgba(9,9,11,.72);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 15px/1 var(--display);letter-spacing:-.01em;white-space:nowrap}
+.brand-mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line2);font:700 12px/1 var(--display);letter-spacing:.02em}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.status{display:inline-flex;align-items:center;gap:8px;font:500 12.5px/1 var(--mono);color:var(--muted);padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(52,211,153,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.45)}70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);flex:none}
+.lang button{border:0;background:none;color:var(--dim);font:600 12px/1 var(--mono);padding:7px 10px;border-radius:999px;cursor:pointer;transition:color .2s,background .2s}
+.lang button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.lang button:not([aria-pressed="true"]):hover{color:var(--text)}
+@media (max-width:1020px){.nav-links{display:none}.status{margin-left:auto}}
+@media (max-width:520px){.brand-name{display:none}.status{font-size:11.5px;padding:7px 10px}.nav .wrap{gap:10px}}
+@media (max-width:400px){.st-x{display:none}}
+@media (max-width:520px){.wrap{padding:0 18px}.hero .cta-row .btn,.close-card .cta-row .btn{flex:1 1 100%}}
 
-  section{padding:56px 0;border-top:1px solid var(--line)}
-  h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.1;margin:0 0 10px}
-  .sub{color:var(--muted);max-width:780px;margin:0 0 28px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 28px}
-  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-  .stat b{display:block;font-size:26px;letter-spacing:-.02em}
-  .stat span{color:var(--muted);font-size:14px}
+/* ---------- BUTTONS ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 20px;border-radius:999px;font:600 14.5px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--text);transition:transform .2s var(--ease),background .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.07);border-color:var(--line3)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-primary:hover{background:#fff;border-color:#fff;transform:translateY(-1px)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-lg{height:52px;padding:0 24px;font-size:15px}
+.btn.copied{border-color:rgba(52,211,153,.5);color:var(--accent)}
+.btn-primary.copied{background:var(--accent);border-color:var(--accent);color:#04120c}
 
-  .grid-ugc{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
-  .vcard{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .vcard video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
-  .vcard figcaption{padding:10px 12px 12px;font-size:14px}
-  .vcard figcaption small{display:block;color:var(--muted);font-size:12.5px}
-  .tag{display:inline-block;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:132px 0 72px;overflow:hidden}
+.hero-glow{position:absolute;inset:-20% -10% auto -10%;height:900px;pointer-events:none;
+  background:radial-gradient(600px 380px at 72% 38%,rgba(255,255,255,.07),transparent 70%),radial-gradient(520px 320px at 20% 20%,rgba(52,211,153,.05),transparent 70%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:500 12.5px/1 var(--mono);color:var(--muted);letter-spacing:.02em;margin:0 0 26px}
+.kicker::before{content:"";width:22px;height:1px;background:var(--line3)}
+h1{font:700 clamp(38px,4.6vw,60px)/1.03 var(--display);letter-spacing:-.035em;margin:0 0 22px;text-wrap:balance}
+h1 .soft{display:block;margin-top:14px;font-size:.5em;line-height:1.2;letter-spacing:-.02em;color:var(--dim);font-weight:600}
+.lead{font-size:clamp(16.5px,1.5vw,18.5px);line-height:1.55;color:var(--muted);max-width:560px;margin:0 0 32px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.stack-row{display:flex;flex-direction:column;gap:8px;margin-top:38px;padding-top:22px;border-top:1px solid var(--line);font:500 12.5px/1.4 var(--mono);color:var(--dim)}
+.stack-row b{color:var(--muted);font-weight:500}
+.stack-row .sep{width:1px;height:14px;background:var(--line2)}
 
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
-  @media (max-width:860px){.cols{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-  .card h3{margin:0 0 10px;font-size:19px}
-  .card p{margin:0 0 10px;color:var(--muted)}
-  .card ul{margin:0;padding-left:20px;color:var(--muted)}
-  .card li{margin:4px 0}
-  .card li b{color:var(--text);font-weight:600}
+.hero-media{position:relative;display:flex;flex-direction:column;align-items:center;gap:20px}
+.phone{position:relative;width:min(300px,74vw);border-radius:46px;padding:10px;background:linear-gradient(160deg,#2a2a30,#121215 40%,#1b1b20);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 80px -20px rgba(0,0,0,.8),0 0 120px -30px rgba(255,255,255,.12)}
+.phone-screen{position:relative;width:100%;aspect-ratio:9/16;border-radius:37px;overflow:hidden;background:#000}
+.phone-screen video{width:100%;height:100%;object-fit:cover}
+.phone-island{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:999px;background:#000;z-index:2}
+.phone-shade{position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}
+.phone-meta{position:absolute;left:18px;right:64px;bottom:20px;z-index:2}
+.phone-meta strong{display:block;font:600 15px/1.25 var(--display);letter-spacing:-.01em}
+.phone-meta span{font:500 11.5px/1 var(--mono);color:rgba(255,255,255,.7)}
+.sound{position:absolute;right:16px;bottom:18px;z-index:3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:1px solid rgba(255,255,255,.22);background:rgba(20,20,24,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s,transform .2s}
+.sound:hover{background:rgba(40,40,46,.75);transform:scale(1.05)}
+.sound svg{width:18px;height:18px}
+.sound .on{display:none}.sound[aria-pressed="true"] .on{display:block}.sound[aria-pressed="true"] .off{display:none}
+.float-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(22,22,26,.72);border:1px solid var(--line2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:12.5px;color:var(--muted);box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.float-chip b{display:block;color:var(--text);font:600 13px/1.2 var(--display)}
+.float-chip .mono{font-size:11.5px}
+.chip-a{left:-4%;top:16%}
+.chip-b{right:-2%;top:58%}
+.chip-ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.chip-ico svg{width:16px;height:16px}
+.picker{display:flex;gap:8px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02)}
+.picker button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:5px 12px 5px 5px;border-radius:999px;cursor:pointer;color:var(--muted);font:500 13px/1 var(--body);transition:background .2s,color .2s}
+.picker button img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 20%}
+.picker button[aria-pressed="true"]{background:var(--s3);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+.picker button:not([aria-pressed="true"]):hover{color:var(--text)}
+@media (max-width:960px){
+  .hero{padding-top:112px}
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .hero-media{order:2}
+  .chip-a{left:0}.chip-b{right:0}
+}
+@media (max-width:520px){.float-chip{display:none}.picker button span{font-size:12px}.picker button{padding-right:10px}}
 
-  .beats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 4px}
-  @media (max-width:600px){.beats{grid-template-columns:1fr 1fr}}
-  .beat{background:var(--panel2);border-radius:10px;padding:10px;font-size:13px}
-  .beat b{display:block;color:var(--accent);font-size:12px}
+/* ---------- SECTIONS ---------- */
+.section{position:relative;padding:112px 0}
+.section + .section{border-top:1px solid var(--line)}
+.alt{background:linear-gradient(180deg,rgba(255,255,255,.015),rgba(255,255,255,0))}
+.eyebrow{display:flex;align-items:center;gap:12px;font:500 12.5px/1 var(--mono);color:var(--dim);letter-spacing:.04em;text-transform:uppercase;margin:0 0 20px}
+.eyebrow .n{color:var(--text)}
+.eyebrow::after{content:"";flex:0 0 40px;height:1px;background:var(--line2)}
+h2{font:700 clamp(30px,3.6vw,46px)/1.06 var(--display);letter-spacing:-.03em;margin:0 0 16px;text-wrap:balance}
+h3{font:600 18px/1.3 var(--display);letter-spacing:-.015em;margin:0 0 8px}
+.sub{color:var(--muted);font-size:17px;line-height:1.6;max-width:640px;margin:0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:end;margin-bottom:48px}
+@media (max-width:960px){.sec-head{grid-template-columns:1fr;gap:28px}}
 
-  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:6px 0 28px}
-  .step{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;position:relative}
-  .step b{display:block;font-size:15px;margin-bottom:4px}
-  .step span{color:var(--muted)}
-  .step .n{position:absolute;top:10px;right:12px;color:var(--accent);font-weight:700;font-size:13px}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--s1)}
+.metric{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.metric:nth-child(2n){border-right:0}
+.metric:nth-last-child(-n+2){border-bottom:0}
+.metric b{display:block;font:700 26px/1.1 var(--display);letter-spacing:-.02em}
+.metric b.acc{color:var(--accent)}
+.metric span{font-size:13px;color:var(--dim)}
 
-  pre{background:#0a0b0d;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfd6e0;margin:0}
-  .focus-media{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:22px}
-  @media (max-width:760px){.focus-media{grid-template-columns:1fr}}
-  .focus-media img,.focus-media video{border-radius:12px;border:1px solid var(--line);width:100%;height:100%;object-fit:cover;background:#000}
+/* ---------- UGC GRID ---------- */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.filters{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--s1)}
+.filters button{border:0;background:none;color:var(--muted);font:500 13.5px/1 var(--body);padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.filters button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.filters button:not([aria-pressed="true"]):hover{color:var(--text)}
+.count{font:500 12.5px/1 var(--mono);color:var(--dim)}
+.ugc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:960px){.ugc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.ugc-grid{grid-template-columns:minmax(0,380px);justify-content:center}}
+.ad{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:var(--s1);border:1px solid var(--line);cursor:pointer;isolation:isolate;transition:transform .35s var(--ease),border-color .3s,box-shadow .35s var(--ease),opacity .3s}
+.ad:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.ad.hide{display:none}
+.ad-media{position:relative;aspect-ratio:9/16;background:#000}
+.ad-media video{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ad:hover .ad-media video{transform:scale(1.025)}
+.ad-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 22%,transparent 55%,rgba(0,0,0,.82) 100%);pointer-events:none}
+.ad-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(250,250,250,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .3s var(--ease),opacity .3s,background .3s;pointer-events:none}
+.ad-play svg{width:20px;height:20px;margin-left:3px}
+.ad:hover .ad-play{opacity:0;transform:translate(-50%,-50%) scale(.85)}
+.ad.previewing .ad-play{opacity:0}
+.ad-top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.pill{font:500 11px/1 var(--mono);padding:6px 9px;border-radius:999px;background:rgba(10,10,12,.55);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:rgba(255,255,255,.86);letter-spacing:.02em}
+.ad-meta{position:absolute;left:18px;right:18px;bottom:16px;z-index:2}
+.ad-meta h3{font-size:17px;margin:0 0 4px}
+.ad-meta p{margin:0;font-size:13px;color:rgba(255,255,255,.66)}
+.vswitch{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:3px;margin-top:12px;border-radius:999px;background:rgba(10,10,12,.6);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.vswitch button{position:relative;z-index:1;border:0;background:none;cursor:pointer;padding:8px 6px;border-radius:999px;font:500 11.5px/1.15 var(--body);color:rgba(255,255,255,.62);transition:color .25s}
+.vswitch button b{display:block;font:600 11px/1 var(--mono);margin-bottom:3px}
+.vswitch button[aria-pressed="true"]{color:var(--bg)}
+.vswitch .thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--text);transition:transform .35s var(--ease)}
+.vswitch[data-v="2"] .thumb{transform:translateX(100%)}
 
-  .tools{display:flex;flex-wrap:wrap;gap:8px}
-  .tools span{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
-  footer{padding:56px 0 70px;border-top:1px solid var(--line)}
-  footer p{color:var(--muted)}
+/* ---------- TIMELINE ---------- */
+.block{margin-top:80px}
+.block-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.block-head p{margin:0;color:var(--muted);max-width:520px}
+.timeline{position:relative}
+.tl-track{display:grid;grid-template-columns:2fr 3fr 4fr 3fr 3fr;gap:6px}
+.tl-seg{position:relative;padding:18px 18px 20px;border-radius:14px;background:var(--s1);border:1px solid var(--line);transition:border-color .3s,background .3s}
+.tl-seg:hover{border-color:var(--line2);background:var(--s2)}
+.tl-seg .t{font:500 12px/1 var(--mono);color:var(--dim)}
+.tl-seg h4{font:600 16px/1.2 var(--display);letter-spacing:-.01em;margin:12px 0 6px}
+.tl-seg p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.tl-bar{position:relative;height:4px;border-radius:4px;background:var(--s3);margin:0 0 14px;overflow:hidden}
+.tl-bar i{position:absolute;inset:0 auto 0 0;width:100%;background:linear-gradient(90deg,rgba(255,255,255,.85),rgba(255,255,255,.35));transform-origin:left;transform:scaleX(0);transition:transform 1.6s var(--ease)}
+.timeline.in .tl-bar i{transform:scaleX(1)}
+.tl-scale{display:flex;justify-content:space-between;margin-bottom:10px;font:500 11.5px/1 var(--mono);color:var(--dim)}
+.tl-seg:first-child{border-color:rgba(52,211,153,.32)}
+.tl-seg:first-child .t{color:var(--accent)}
+@media (max-width:860px){.tl-track{grid-template-columns:1fr 1fr}.tl-seg:first-child{grid-column:1/-1}.tl-scale,.tl-bar{display:none}}
+@media (max-width:480px){.tl-track{grid-template-columns:1fr}}
+
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.proc{padding:26px 24px 8px 0;margin-right:24px}
+.proc + .proc{padding-left:24px;border-left:1px solid var(--line);margin-right:0}
+.proc .k{font:500 12px/1 var(--mono);color:var(--dim)}
+.proc h3{margin:14px 0 8px;font-size:17px}
+.proc p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
+@media (max-width:960px){.process{grid-template-columns:1fr 1fr}.proc,.proc + .proc{padding:24px 20px 20px 0;margin:0;border-left:0}.proc:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}.proc:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:560px){.process{grid-template-columns:1fr}.proc:nth-child(even){padding-left:0;border-left:0}.proc + .proc{border-top:1px solid var(--line)}}
+
+/* ---------- CORTO ---------- */
+.pipeline{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+.pipe{position:relative;padding:20px 18px;border-radius:16px;background:var(--s1);border:1px solid var(--line);transition:border-color .3s,transform .35s var(--ease)}
+.pipe:hover{border-color:var(--line2);transform:translateY(-2px)}
+.pipe:not(:last-child)::after{content:"";position:absolute;top:50%;right:-15px;width:16px;height:1px;background:var(--line3)}
+.pipe:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 3px);right:-15px;width:6px;height:6px;border-top:1px solid var(--line3);border-right:1px solid var(--line3);transform:rotate(45deg);z-index:1}
+.pipe .ix{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.pipe .ix span{font:500 12px/1 var(--mono);color:var(--dim)}
+.pipe .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--s3);border:1px solid var(--line)}
+.pipe .ico svg{width:17px;height:17px}
+.pipe h3{font-size:16px;margin:0 0 6px}
+.pipe p{margin:0 0 16px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:6px;font:500 11.5px/1 var(--mono);padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted)}
+.badge.ok{color:var(--accent);background:var(--accent-soft);border-color:rgba(52,211,153,.25)}
+@media (max-width:1020px){.pipeline{grid-template-columns:1fr 1fr}.pipe:not(:last-child)::after,.pipe:not(:last-child)::before{display:none}.pipe:last-child{grid-column:1/-1}}
+@media (max-width:560px){.pipeline{grid-template-columns:1fr}}
+
+.corto-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:56px;align-items:center}
+@media (max-width:960px){.corto-grid{grid-template-columns:1fr;gap:40px}}
+.preview{position:relative;justify-self:center;width:min(290px,78vw)}
+.preview .phone{width:100%}
+.demo{position:absolute;inset:0;overflow:hidden;background:#0b0b0e}
+.demo .sceneA,.demo .sceneB{position:absolute;inset:0;transition:opacity .8s var(--ease)}
+.demo .sceneA{background:radial-gradient(120px 150px at 50% 40%,#3a3a44,transparent 70%),radial-gradient(260px 200px at 50% 100%,#1d1d24,transparent 70%),linear-gradient(180deg,#141419,#0b0b0e)}
+.demo .sceneB{opacity:0;background:radial-gradient(110px 140px at 50% 26%,#3d3a36,transparent 70%),radial-gradient(110px 140px at 50% 74%,#33343c,transparent 70%),linear-gradient(180deg,#121216,#0d0d10)}
+.demo .sceneB::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.18)}
+.demo.split .sceneA{opacity:0}.demo.split .sceneB{opacity:1}.demo .track{transition:opacity .5s}.demo.split .track{opacity:0}
+.demo .silh{position:absolute;left:50%;transform:translateX(-50%);border-radius:50% 50% 44% 44%;background:linear-gradient(180deg,#4a4a55,#2a2a31)}
+.demo .silh.a{top:30%;width:84px;height:100px}
+.demo .shoulders{position:absolute;left:50%;transform:translateX(-50%);top:calc(30% + 92px);width:190px;height:140px;border-radius:90px 90px 0 0;background:linear-gradient(180deg,#34343c,#1c1c22)}
+.demo .track{position:absolute;left:50%;top:27%;width:118px;height:136px;transform:translateX(-50%);border:1.5px solid var(--accent);border-radius:16px;box-shadow:0 0 0 4px rgba(52,211,153,.08);animation:trk 5s var(--ease) infinite}
+@keyframes trk{0%,100%{transform:translate(-50%,0)}35%{transform:translate(-46%,4px)}70%{transform:translate(-53%,-3px)}}
+.demo .track::before{content:"FACE 0.98";position:absolute;top:-20px;left:-1px;font:500 9.5px/1 var(--mono);color:var(--accent);letter-spacing:.04em}
+.demo .cap{position:absolute;left:14px;right:14px;top:62%;text-align:center;font:800 22px/1.15 var(--display);letter-spacing:-.01em;text-transform:uppercase}
+.demo .cap span{display:inline-block;margin:0 3px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);transition:color .15s,transform .15s}
+.demo .cap span.on{color:#FFE14D;transform:scale(1.08)}
+.demo .hud{position:absolute;top:56px;left:16px;right:16px;display:flex;justify-content:space-between;font:500 10px/1 var(--mono);color:rgba(255,255,255,.6)}
+.demo .rec{display:inline-flex;align-items:center;gap:6px}
+.demo .rec i{width:6px;height:6px;border-radius:50%;background:#ff5f57}
+.demo .soon{position:absolute;left:14px;right:14px;bottom:18px;text-align:center;font:500 10.5px/1.4 var(--mono);color:rgba(255,255,255,.55)}
+.preview video{width:100%;height:100%;object-fit:cover}
+.preview-label{display:flex;justify-content:center;margin-top:16px}
+
+.info-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.info-list li{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.info-list li b{font:600 15px/1.4 var(--display);letter-spacing:-.01em}
+.info-list li span{color:var(--muted);font-size:15px;line-height:1.55}
+@media (max-width:560px){.info-list li{grid-template-columns:1fr;gap:4px}}
+.stack{margin-top:30px}
+.stack h3{font:500 12.5px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.04em;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font:500 13px/1 var(--body);padding:9px 12px;border-radius:10px;background:var(--s1);border:1px solid var(--line);color:var(--text)}
+.footnote{display:flex;gap:10px;align-items:flex-start;margin-top:44px;padding-top:20px;border-top:1px dashed var(--line2);font-size:13.5px;color:var(--dim);max-width:760px}
+.footnote svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--muted)}
+
+/* ---------- N8N ---------- */
+.canvas{position:relative;padding:44px 36px;border-radius:22px;border:1px solid var(--line);background-color:#0c0c0f;background-image:radial-gradient(rgba(255,255,255,.075) 1px,transparent 1px);background-size:22px 22px;margin-bottom:28px;overflow:hidden}
+.nodes{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px}
+.node{position:relative;padding:18px;border-radius:16px;background:var(--s2);border:1px solid var(--line2);box-shadow:0 18px 40px -24px rgba(0,0,0,.9)}
+.node .head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.node .nico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--s3);border:1px solid var(--line2)}
+.node .nico svg{width:18px;height:18px}
+.node h3{font-size:15px;margin:0;line-height:1.25}
+.node p{margin:0 0 12px;font-size:13px;line-height:1.5;color:var(--muted)}
+.node:not(:last-child)::after{content:"";position:absolute;top:50%;left:100%;width:56px;height:1.5px;background:repeating-linear-gradient(90deg,var(--line3) 0 6px,transparent 6px 10px)}
+.node:not(:last-child) .flowdot{position:absolute;top:calc(50% - 3px);left:calc(100% + 2px);width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(52,211,153,.8);animation:flow 2.4s linear infinite}
+.node:nth-child(2) .flowdot{animation-delay:.8s}.node:nth-child(3) .flowdot{animation-delay:1.6s}
+@keyframes flow{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(46px);opacity:0}}
+.port{position:absolute;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:#0c0c0f;border:1.5px solid var(--line3)}
+.port.l{left:-6px}.port.r{right:-6px}
+.node:first-child .port.l,.node:last-child .port.r{display:none}
+.canvas-legend{position:absolute;top:14px;right:18px;font:500 11px/1 var(--mono);color:var(--dim)}
+@media (max-width:960px){.nodes{grid-template-columns:1fr 1fr;gap:28px}.node::after,.node .flowdot{display:none!important}.port{display:none}}
+@media (max-width:560px){.nodes{grid-template-columns:1fr}.canvas{padding:40px 18px 22px}}
+
+.n8n-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start}
+@media (max-width:960px){.n8n-grid{grid-template-columns:1fr}}
+.term{border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#0B0B0E;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.term-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--s1)}
+.lights{display:flex;gap:7px}.lights i{width:11px;height:11px;border-radius:50%;background:#3a3a40}
+.lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.term-title{display:flex;align-items:center;gap:8px;font:500 12.5px/1 var(--mono);color:var(--muted);min-width:0}
+.term-title .m{color:#7cc4ff;font-weight:500;padding:4px 7px;border-radius:6px;background:rgba(124,196,255,.1)}
+.term-title .p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term-bar .badge{margin-left:auto}
+.term pre{margin:0;padding:20px 22px 22px;overflow:auto;font:400 13px/1.7 var(--mono);color:#d4d4d8;tab-size:2}
+.c-k{color:#9cdcfe}.c-s{color:#a5e6c8}.c-n{color:#f5c97a}.c-p{color:#71717a}.c-c{color:#6b6b75;font-style:italic}.c-h{color:#c4b5fd}
+.arch{padding:28px;border-radius:18px;background:var(--s1);border:1px solid var(--line)}
+.arch h3{font-size:20px;margin-bottom:6px}
+.arch > p{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+.arch-item{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.arch-item .ai{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--s3);border:1px solid var(--line)}
+.arch-item .ai svg{width:17px;height:17px}
+.arch-item b{display:block;font:600 15px/1.35 var(--display);margin-bottom:3px}
+.arch-item span{color:var(--muted);font-size:14px;line-height:1.55}
+
+/* ---------- FOCUSLAB ---------- */
+.fl-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:end;margin-bottom:40px}
+@media (max-width:960px){.fl-head{grid-template-columns:1fr;gap:28px}}
+.fl-side{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.feat{display:flex;flex-direction:column;gap:10px;width:100%}
+.feat div{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--s1);border:1px solid var(--line);font-size:14.5px}
+.feat svg{width:17px;height:17px;flex:none;color:var(--accent)}
+.tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--s1);width:max-content;max-width:100%;overflow-x:auto;margin:0 auto 18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:none;color:var(--muted);font:500 13.5px/1 var(--body);padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.tabs button[aria-selected="true"]{background:var(--text);color:var(--bg)}
+.tabs button:not([aria-selected="true"]):hover{color:var(--text)}
+.browser{border-radius:16px;overflow:hidden;border:1px solid var(--line2);background:#0B0D10;box-shadow:0 60px 120px -50px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.4)}
+.browser-bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:11px 14px;background:#141418;border-bottom:1px solid var(--line)}
+.url{justify-self:center;display:flex;align-items:center;gap:8px;max-width:420px;width:100%;justify-content:center;padding:7px 14px;border-radius:8px;background:rgba(255,255,255,.05);font:500 12px/1 var(--mono);color:var(--muted);text-decoration:none;transition:background .2s,color .2s}
+.url:hover{background:rgba(255,255,255,.08);color:var(--text)}
+.url svg{width:12px;height:12px;color:var(--accent)}
+.bar-spacer{width:47px}
+.stage{position:relative;aspect-ratio:16/10;background:#0B0D10}
+.panel{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}
+.panel.on{opacity:1;visibility:visible}
+.panel img,.panel video{width:100%;height:100%;object-fit:contain;background:#0B0D10}
+.panel button.zoom{position:absolute;inset:0;border:0;background:none;cursor:zoom-in;padding:0}
+.panel .playbig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:rgba(250,250,250,.92);color:var(--bg);box-shadow:0 20px 40px -10px rgba(0,0,0,.7);transition:transform .3s var(--ease);pointer-events:none}
+.panel .playbig svg{width:24px;height:24px;margin-left:4px}
+.panel button.zoom:hover + .playbig{transform:translate(-50%,-50%) scale(1.06)}
+.panel .dur{position:absolute;right:16px;bottom:14px;pointer-events:none}
+.fl-cap{text-align:center;margin:16px auto 0;color:var(--muted);font-size:14.5px;max-width:640px;min-height:1.6em}
+.url{white-space:nowrap}
+@media (max-width:600px){.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:16px}.tabs button{border-radius:12px;padding:11px 8px;font-size:13px}.bar-spacer{display:none}.browser-bar{grid-template-columns:auto 1fr}.url{font-size:11px;padding:7px 10px}}
+
+/* ---------- HOW I WORK ---------- */
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:960px){.pillars{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.pillars{grid-template-columns:1fr}}
+.pillar{padding:26px 24px;border-radius:var(--r);background:var(--s1);border:1px solid var(--line);transition:border-color .3s,transform .35s var(--ease),background .3s}
+.pillar:hover{border-color:var(--line2);transform:translateY(-2px);background:var(--s2)}
+.pillar .pi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--s3);border:1px solid var(--line2);margin-bottom:22px}
+.pillar .pi svg{width:20px;height:20px}
+.pillar h3{font-size:17px}
+.pillar p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
+.toolgroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+@media (max-width:860px){.toolgroups{grid-template-columns:1fr}}
+.tg{padding:22px 24px;border-radius:var(--r);border:1px solid var(--line);background:transparent}
+.tg h3{font:500 12px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.05em;margin:0 0 16px}
+
+/* ---------- CLOSING ---------- */
+.closing{padding:120px 0 64px}
+.close-card{position:relative;overflow:hidden;text-align:center;padding:84px 28px 64px;border-radius:28px;border:1px solid var(--line2);background:var(--s1)}
+.close-card::before{content:"";position:absolute;inset:-40% -20% auto;height:520px;background:radial-gradient(420px 260px at 50% 40%,rgba(255,255,255,.08),transparent 70%);pointer-events:none}
+.close-card > *{position:relative}
+.close-card h2{font-size:clamp(36px,5vw,60px);margin-bottom:18px}
+.close-card .sub{margin:0 auto 34px;max-width:620px}
+.close-card .eyebrow::after{display:none}
+.close-card .cta-row{justify-content:center}
+.email-line{margin-top:18px;font:500 13.5px/1.4 var(--mono);color:var(--dim);word-break:break-all}
+footer{padding:28px 0 44px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--text)}
+
+/* ---------- LIGHTBOX ---------- */
+.lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility .3s}
+.lb.open{opacity:1;visibility:visible}
+.lb-bg{position:absolute;inset:0;background:rgba(5,5,7,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.lb-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;transform:translateY(10px) scale(.985);transition:transform .35s var(--ease);max-width:100%}
+.lb.open .lb-box{transform:none}
+.lb-frame{position:relative;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line2);box-shadow:0 60px 120px -40px rgba(0,0,0,.95)}
+.lb[data-mode="v916"] .lb-frame{height:min(80vh,800px);aspect-ratio:9/16;max-width:calc(100vw - 48px)}
+.lb[data-mode="v169"] .lb-frame{width:min(1100px,calc(100vw - 48px));aspect-ratio:16/9}
+.lb[data-mode="img"] .lb-frame{width:min(1280px,calc(100vw - 48px));aspect-ratio:16/10;max-height:84vh;background:#0B0D10}
+.lb-frame video,.lb-frame img{width:100%;height:100%;object-fit:contain;background:inherit}
+.lb[data-mode="img"] video,.lb:not([data-mode="img"]) img{display:none}
+.lb-tap{position:absolute;inset:0 0 64px 0;border:0;background:none;cursor:pointer}
+.lb[data-mode="img"] .lb-tap,.lb[data-mode="img"] .lb-ctrl{display:none}
+.lb-ctrl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:rgba(14,14,18,.66);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ic{width:34px;height:34px;flex:none;border-radius:10px;border:0;display:grid;place-items:center;background:transparent;color:var(--text);cursor:pointer;transition:background .2s}
+.ic:hover{background:rgba(255,255,255,.1)}
+.ic svg{width:17px;height:17px}
+.ic .b{display:none}.ic[data-on="true"] .a{display:none}.ic[data-on="true"] .b{display:block}
+.seek{position:relative;flex:1;height:22px;cursor:pointer;display:flex;align-items:center}
+.seek::before{content:"";position:absolute;left:0;right:0;height:3px;border-radius:3px;background:rgba(255,255,255,.2)}
+.seek i{position:absolute;left:0;height:3px;border-radius:3px;background:var(--text);width:0}
+.seek b{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--text);left:0;transform:translateX(-50%);box-shadow:0 0 0 3px rgba(0,0,0,.25)}
+.time{font:500 11.5px/1 var(--mono);color:rgba(255,255,255,.8);min-width:74px;text-align:right}
+.lb-info{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.lb-info strong{color:var(--text);font:600 15px/1.2 var(--display)}
+.lb-close{position:fixed;top:18px;right:18px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(20,20,24,.7);display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s}
+.lb-close:hover{background:rgba(40,40,46,.9);transform:rotate(90deg)}
+.lb-close svg{width:18px;height:18px}
+.lb-nav{position:fixed;top:50%;z-index:2;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1px solid var(--line2);background:rgba(20,20,24,.7);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.lb-nav:hover{background:rgba(40,40,46,.9)}
+.lb-nav svg{width:18px;height:18px}
+.lb-prev{left:18px}.lb-next{right:18px}
+.lb:not([data-mode="v916"]) .lb-nav{display:none}
+.lb-hint{font:500 11.5px/1 var(--mono);color:var(--dim)}
+.lb:not([data-mode="v916"]) .lb-hint{display:none}
+@media (max-width:700px){.lb-nav{top:auto;bottom:18px;margin:0}.lb-hint{display:none}.lb[data-mode="v916"] .lb-frame{height:min(72vh,800px)}}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .dot,.demo .track,.flowdot{animation:none!important}
+  .tl-bar i{transform:none;transition:none}
+}
 </style>
 </head>
 <body>
-<header class="top">
+
+<!-- ======================= NAV ======================= -->
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#">Jesús David Castillo</a>
-    <nav class="links">
-      <a href="#ugc"><span lang="es">Anuncios UGC</span><span lang="en">UGC ads</span></a>
-      <a href="#corto"><span lang="es">Clips automáticos</span><span lang="en">Auto clips</span></a>
+    <a class="brand" href="#top" aria-label="Jesús David Castillo — inicio"><span class="brand-mark">JC</span><span class="brand-name">Jesús David Castillo</span></a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#ugc"><span lang="es">Anuncios</span><span lang="en">Ads</span></a>
+      <a href="#corto">Corto</a>
       <a href="#n8n">n8n</a>
       <a href="#focuslab">FocusLab</a>
+      <a href="#trabajo"><span lang="es">Cómo trabajo</span><span lang="en">How I work</span></a>
       <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
     </nav>
+    <span class="status"><span class="dot" aria-hidden="true"></span><span lang="es">Disponible<span class="st-x"> · Remoto GMT-5</span></span><span lang="en">Available<span class="st-x"> · Remote GMT-5</span></span></span>
     <div class="lang" role="group" aria-label="Idioma / Language">
       <button type="button" data-set="es" aria-pressed="true">ES</button>
       <button type="button" data-set="en" aria-pressed="false">EN</button>
@@ -109,237 +433,798 @@
   </div>
 </header>
 
-<main>
-  <div class="wrap hero">
-    <p class="eyebrow"><span lang="es">Remoto · Colombia (GMT-5)</span><span lang="en">Remote · Colombia (GMT-5)</span></p>
-    <h1>
-      <span lang="es">Video con IA para e-commerce, clips verticales y automatización de contenido.</span>
-      <span lang="en">AI video for e-commerce, vertical clips and content automation.</span>
-    </h1>
-    <p class="lead">
-      <span lang="es">Produzco anuncios UGC con IA, convierto videos largos en clips para TikTok, Reels y Shorts, y construyo flujos que automatizan la producción y la publicación. Trabajo por entregables, de forma asíncrona y con entregas rápidas.</span>
-      <span lang="en">I produce AI UGC ads, turn long videos into clips for TikTok, Reels and Shorts, and build workflows that automate production and publishing. I work async, by deliverables, with fast turnaround.</span>
-    </p>
-    <div class="cta">
-      <a class="btn primary" href="#ugc"><span lang="es">Ver anuncios</span><span lang="en">See the ads</span> ↓</a>
-      <a class="btn" href="cv/CV_Jesus_Castillo_ES.pdf" lang="es" download>Descargar CV (PDF)</a>
-      <a class="btn" href="cv/CV_Jesus_Castillo_EN.pdf" lang="en" download>Download CV (PDF)</a>
-      <a class="btn" href="mailto:castillomartinezjesusdavid0@gmail.com">castillomartinezjesusdavid0@gmail.com</a>
+<main id="top">
+<!-- ======================= HERO ======================= -->
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker reveal"><span lang="es">Video con IA · Clips · Automatización</span><span lang="en">AI video · Clips · Automation</span></p>
+      <h1 class="reveal d1">
+        <span lang="es">Anuncios UGC con IA, listos para pautar.<span class="soft">Y la automatización para producirlos a escala.</span></span>
+        <span lang="en">AI UGC ads, ready to run.<span class="soft">And the automation to produce them at scale.</span></span>
+      </h1>
+      <p class="lead reveal d2">
+        <span lang="es">Anuncios para e-commerce, clips para TikTok, Reels y Shorts y flujos con n8n. Asíncrono y por entregables.</span>
+        <span lang="en">E-commerce ads, clips for TikTok, Reels and Shorts, and n8n workflows. Async and deliverable-based.</span>
+      </p>
+      <div class="cta-row reveal d3">
+        <a class="btn btn-primary btn-lg" href="#ugc"><span lang="es">Ver anuncios</span><span lang="en">See the ads</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="btn btn-lg" href="cv/CV_Jesus_Castillo_ES.pdf" lang="es" download>Descargar CV
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+        <a class="btn btn-lg" href="cv/CV_Jesus_Castillo_EN.pdf" lang="en" download>Download CV
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+        <button class="btn btn-lg copy-email" type="button" data-label="short">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          <span class="lbl"><span lang="es">Copiar correo</span><span lang="en">Copy email</span></span>
+        </button>
+      </div>
+      <div class="stack-row reveal d3">
+        <span><b>Higgsfield</b> · <b>ElevenLabs</b> · <b>CapCut</b> · <b>n8n</b> · <b>Claude Code</b></span>
+        <span><span lang="es">TOEFL ITP 520 · Inglés B1–B2</span><span lang="en">TOEFL ITP 520 · English B1–B2</span></span>
+      </div>
     </div>
-    <div class="facts">
-      <span class="chip">Higgsfield</span><span class="chip">ElevenLabs</span><span class="chip">CapCut</span><span class="chip">n8n</span><span class="chip">Claude Code</span>
-      <span class="chip"><span lang="es">Español nativo · Inglés B1–B2 (TOEFL ITP 520)</span><span lang="en">Native Spanish · English B1–B2 (TOEFL ITP 520)</span></span>
+
+    <div class="hero-media reveal d2">
+      <div class="phone" id="heroPhone">
+        <div class="phone-screen">
+          <video id="heroVideo" muted loop playsinline preload="auto" poster="media/ugc/ipl_v1.jpg" src="media/ugc/ipl_v1.mp4"></video>
+          <div class="phone-shade"></div>
+          <div class="phone-island" aria-hidden="true"></div>
+          <div class="phone-meta">
+            <strong id="heroTitle"><span lang="es">Depiladora IPL</span><span lang="en">IPL hair remover</span></strong>
+            <span>UGC · 0:15 · 9:16</span>
+          </div>
+          <button class="sound" id="heroSound" type="button" aria-pressed="false" data-aria-es="Activar sonido" data-aria-en="Turn sound on" aria-label="Activar sonido">
+            <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+            <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="float-chip chip-a" aria-hidden="true">
+        <span class="chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.4L20 9.3l-4.2 3.9 1.1 5.8L12 16.2 7.1 19l1.1-5.8L4 9.3l5.6-.9z"/></svg></span>
+        <span><b lang="es">Hook validado</b><b lang="en">Hook validated</b><span class="mono" lang="es">antes de pautar</span><span class="mono" lang="en">before launch</span></span>
+      </div>
+      <div class="float-chip chip-b" aria-hidden="true">
+        <span><b lang="es">Creadora virtual</b><b lang="en">Virtual creator</b><span class="mono" lang="es">misma en las 10 piezas</span><span class="mono" lang="en">same across all 10 ads</span></span>
+      </div>
+      <div class="picker" role="group" data-aria-es="Elegir anuncio destacado" data-aria-en="Choose featured ad" aria-label="Elegir anuncio destacado">
+        <button type="button" aria-pressed="true" data-src="media/ugc/ipl_v1.mp4" data-poster="media/ugc/ipl_v1.jpg" data-es="Depiladora IPL" data-en="IPL hair remover"><img src="media/ugc/ipl_v1.jpg" alt=""><span lang="es">IPL</span><span lang="en">IPL</span></button>
+        <button type="button" aria-pressed="false" data-src="media/ugc/masajeador_v1.mp4" data-poster="media/ugc/masajeador_v1.jpg" data-es="Masajeador cervical" data-en="Neck massager"><img src="media/ugc/masajeador_v1.jpg" alt=""><span lang="es">Masajeador</span><span lang="en">Massager</span></button>
+        <button type="button" aria-pressed="false" data-src="media/ugc/moldeador_v1.mp4" data-poster="media/ugc/moldeador_v1.jpg" data-es="Moldeador de cabello" data-en="Auto hair curler"><img src="media/ugc/moldeador_v1.jpg" alt=""><span lang="es">Moldeador</span><span lang="en">Curler</span></button>
+      </div>
     </div>
   </div>
+</section>
 
-  <!-- UGC -->
-  <section id="ugc">
-    <div class="wrap">
-      <p class="eyebrow">01</p>
-      <h2><span lang="es">Anuncios UGC con IA para e-commerce</span><span lang="en">AI UGC ads for e-commerce</span></h2>
-      <p class="sub">
-        <span lang="es">Anuncios verticales de 15 segundos para productos de belleza, bienestar y hogar, pensados para Meta e Instagram y TikTok en Colombia. Los produje con una receta propia y repetible: misma creadora virtual en todos los anuncios, guion de respuesta directa y audio trabajado aparte para que el español suene natural.</span>
-        <span lang="en">15-second vertical ads for beauty, wellness and home products, made for Meta/Instagram and TikTok in Colombia. Produced with my own repeatable recipe: the same virtual creator across every ad, a direct-response script, and audio handled separately so the Spanish sounds natural.</span>
-      </p>
-      <div class="stats">
-        <div class="stat"><b>12</b><span lang="es">anuncios terminados</span><span lang="en">finished ads</span></div>
-        <div class="stat"><b>11</b><span lang="es">productos</span><span lang="en">products</span></div>
-        <div class="stat"><b>15 s · 9:16</b><span lang="es">formato Reels / TikTok</span><span lang="en">Reels / TikTok format</span></div>
-        <div class="stat"><b>v1 → v2</b><span lang="es">variantes para comparar</span><span lang="en">variants to compare</span></div>
+<!-- ======================= 01 UGC ======================= -->
+<section class="section" id="ugc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal">
+        <p class="eyebrow"><span class="n">01</span><span lang="es">Anuncios UGC con IA</span><span lang="en">AI UGC ads</span></p>
+        <h2><span lang="es">Creativos de 15 segundos para e-commerce</span><span lang="en">15-second creatives for e-commerce</span></h2>
+        <p class="sub">
+          <span lang="es">Anuncios verticales para marcas de belleza, bienestar y hogar, listos para Meta, Instagram y TikTok. Producidos con un sistema propio y repetible: personaje consistente, guion de respuesta directa y locución dedicada.</span>
+          <span lang="en">Vertical ads for beauty, wellness and home brands, ready for Meta, Instagram and TikTok. Produced with my own repeatable system: a consistent character, a direct-response script and a dedicated voice-over.</span>
+        </p>
       </div>
-
-      <div class="grid-ugc">
-        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/ipl_v1.jpg" src="media/ugc/ipl_v1.mp4"></video><figcaption><span lang="es">Depiladora IPL</span><span lang="en">IPL hair remover</span><small lang="es">Belleza</small><small lang="en">Beauty</small></figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/masajeador_v1.jpg" src="media/ugc/masajeador_v1.mp4"></video><figcaption><span lang="es">Masajeador cervical</span><span lang="en">Neck massager</span><small lang="es">Bienestar</small><small lang="en">Wellness</small></figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/almohada_ugc_v2.jpg" src="media/ugc/almohada_ugc_v2.mp4"></video><figcaption><span lang="es">Almohada ergonómica</span><span lang="en">Ergonomic pillow</span><span class="tag">v2</span><small lang="es">Descanso · versión mejorada</small><small lang="en">Sleep · improved version</small></figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/almohada_ugc_v1.jpg" src="media/ugc/almohada_ugc_v1.mp4"></video><figcaption><span lang="es">Almohada ergonómica</span><span lang="en">Ergonomic pillow</span><span class="tag">v1</span><small lang="es">Descanso · primera versión</small><small lang="en">Sleep · first version</small></figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/pore_vacuum_v1.jpg" src="media/ugc/pore_vacuum_v1.mp4"></video><figcaption><span lang="es">Limpiador de poros</span><span lang="en">Pore vacuum</span><small lang="es">Cuidado de la piel</small><small lang="en">Skincare</small></figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/moldeador_v1.jpg" src="media/ugc/moldeador_v1.mp4"></video><figcaption><span lang="es">Moldeador de cabello</span><span lang="en">Auto hair curler</span><small lang="es">Belleza</small><small lang="en">Beauty</small></figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/faja_v1.jpg" src="media/ugc/faja_v1.mp4"></video><figcaption><span lang="es">Faja moldeadora</span><span lang="en">Shaping girdle</span><small lang="es">Moda / bienestar</small><small lang="en">Fashion / wellness</small></figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/difusor_v1.jpg" src="media/ugc/difusor_v1.mp4"></video><figcaption><span lang="es">Difusor de aromas</span><span lang="en">Aroma diffuser</span><small lang="es">Hogar</small><small lang="en">Home</small></figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/luna_v1.jpg" src="media/ugc/luna_v1.mp4"></video><figcaption><span lang="es">Lámpara luna</span><span lang="en">Moon lamp</span><small lang="es">Hogar / regalo</small><small lang="en">Home / gift</small></figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/removedor_v1.jpg" src="media/ugc/removedor_v1.mp4"></video><figcaption><span lang="es">Removedor de pelusas</span><span lang="en">Lint remover</span><small lang="es">Hogar</small><small lang="en">Home</small></figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/cortaunas_v2.jpg" src="media/ugc/cortaunas_v2.mp4"></video><figcaption><span lang="es">Cortaúñas con recolector</span><span lang="en">Nail clipper with catcher</span><span class="tag">v2</span><small lang="es">Cuidado personal</small><small lang="en">Personal care</small></figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="media/ugc/cortaunas_v1.jpg" src="media/ugc/cortaunas_v1.mp4"></video><figcaption><span lang="es">Cortaúñas con recolector</span><span lang="en">Nail clipper with catcher</span><span class="tag">v1</span><small lang="es">Cuidado personal</small><small lang="en">Personal care</small></figcaption></figure>
+      <div class="metrics reveal d1">
+        <div class="metric"><b class="acc">10</b><span lang="es">anuncios terminados</span><span lang="en">finished ads</span></div>
+        <div class="metric"><b>9</b><span lang="es">productos</span><span lang="en">products</span></div>
+        <div class="metric"><b>15 s · 9:16</b><span lang="es">formato Reels / TikTok</span><span lang="en">Reels / TikTok format</span></div>
+        <div class="metric"><b>v1 → v2</b><span lang="es">iteración de hooks</span><span lang="en">hook iteration</span></div>
       </div>
+    </div>
 
-      <div class="cols">
-        <div class="card">
-          <h3><span lang="es">Guion de respuesta directa en 5 tiempos</span><span lang="en">5-beat direct-response script</span></h3>
-          <p><span lang="es">Cada anuncio sigue la estructura problema → agitación → solución, con el producto en cámara al cierre.</span><span lang="en">Every ad follows problem → agitate → solve, with the product on camera at the close.</span></p>
-          <div class="beats">
-            <div class="beat"><b>0–2 s</b>Hook</div>
-            <div class="beat"><b>2–5 s</b><span lang="es">Agitar el dolor</span><span lang="en">Agitate</span></div>
-            <div class="beat"><b>5–9 s</b><span lang="es">Solución</span><span lang="en">Solve</span></div>
-            <div class="beat"><b>9–12 s</b><span lang="es">Resultado</span><span lang="en">Result</span></div>
-            <div class="beat"><b>12–15 s</b>CTA</div>
+    <div class="toolbar reveal">
+      <div class="filters" role="group" data-aria-es="Filtrar por categoría" data-aria-en="Filter by category" aria-label="Filtrar por categoría">
+        <button type="button" data-f="all" aria-pressed="true"><span lang="es">Todos</span><span lang="en">All</span></button>
+        <button type="button" data-f="belleza" aria-pressed="false"><span lang="es">Belleza</span><span lang="en">Beauty</span></button>
+        <button type="button" data-f="bienestar" aria-pressed="false"><span lang="es">Bienestar</span><span lang="en">Wellness</span></button>
+        <button type="button" data-f="hogar" aria-pressed="false"><span lang="es">Hogar</span><span lang="en">Home</span></button>
+      </div>
+      <span class="count" id="adCount" aria-live="polite"></span>
+    </div>
+
+    <div class="ugc-grid" id="ugcGrid">
+      <!-- Card template: data-* feed the lightbox -->
+      <article class="ad reveal" data-cat="belleza" tabindex="0" role="button" data-es="Depiladora IPL" data-en="IPL hair remover" data-ces="Belleza" data-cen="Beauty">
+        <div class="ad-media"><video muted playsinline loop preload="metadata" poster="media/ugc/ipl_v1.jpg" src="media/ugc/ipl_v1.mp4"></video><div class="ad-shade"></div>
+          <div class="ad-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></div>
+          <div class="ad-top"><span class="pill"><span lang="es">Belleza</span><span lang="en">Beauty</span></span><span class="pill">0:15</span></div>
+          <div class="ad-meta"><h3><span lang="es">Depiladora IPL</span><span lang="en">IPL hair remover</span></h3><p><span lang="es">Hook de resultado visible</span><span lang="en">Visible-result hook</span></p></div>
+        </div>
+      </article>
+
+      <article class="ad reveal d1" data-cat="bienestar" tabindex="0" role="button" data-es="Masajeador cervical" data-en="Neck massager" data-ces="Bienestar" data-cen="Wellness">
+        <div class="ad-media"><video muted playsinline loop preload="metadata" poster="media/ugc/masajeador_v1.jpg" src="media/ugc/masajeador_v1.mp4"></video><div class="ad-shade"></div>
+          <div class="ad-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></div>
+          <div class="ad-top"><span class="pill"><span lang="es">Bienestar</span><span lang="en">Wellness</span></span><span class="pill">0:15</span></div>
+          <div class="ad-meta"><h3><span lang="es">Masajeador cervical</span><span lang="en">Neck massager</span></h3><p><span lang="es">Alivio después de la jornada</span><span lang="en">Relief after the workday</span></p></div>
+        </div>
+      </article>
+
+      <article class="ad reveal d2" data-cat="bienestar" tabindex="0" role="button" data-es="Almohada ergonómica" data-en="Ergonomic pillow" data-ces="Bienestar" data-cen="Wellness" data-version="2">
+        <div class="ad-media"><video muted playsinline loop preload="metadata" poster="media/ugc/almohada_ugc_v2.jpg" src="media/ugc/almohada_ugc_v2.mp4" data-v1="media/ugc/almohada_ugc_v1b" data-v2="media/ugc/almohada_ugc_v2"></video><div class="ad-shade"></div>
+          <div class="ad-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></div>
+          <div class="ad-top"><span class="pill"><span lang="es">Bienestar</span><span lang="en">Wellness</span></span><span class="pill">2 <span lang="es">versiones</span><span lang="en">versions</span></span></div>
+          <div class="ad-meta"><h3><span lang="es">Almohada ergonómica</span><span lang="en">Ergonomic pillow</span></h3>
+            <div class="vswitch" data-v="2" role="group" data-aria-es="Versión del anuncio" data-aria-en="Ad version" aria-label="Versión del anuncio">
+              <span class="thumb" aria-hidden="true"></span>
+              <button type="button" data-v="1" aria-pressed="false"><b>v1</b><span lang="es">Hook inicial</span><span lang="en">First hook</span></button>
+              <button type="button" data-v="2" aria-pressed="true"><b>v2</b><span lang="es">Hook optimizado</span><span lang="en">Optimized hook</span></button>
+            </div>
           </div>
         </div>
-        <div class="card">
-          <h3><span lang="es">Cómo los produzco</span><span lang="en">How I produce them</span></h3>
-          <ul>
-            <li lang="es"><b>Higgsfield Marketing Studio</b> con una creadora virtual propia, la misma en todos los anuncios para que la marca se vea consistente.</li>
-            <li lang="en"><b>Higgsfield Marketing Studio</b> with my own custom virtual creator, the same in every ad so the brand stays consistent.</li>
-            <li lang="es"><b>Sin texto generado por la IA en pantalla</b>, que sale con errores: los subtítulos van después en CapCut.</li>
-            <li lang="en"><b>No AI-generated on-screen text</b> (it comes out misspelled): captions are added afterwards in CapCut.</li>
-            <li lang="es"><b>Voz en off aparte</b> (ElevenLabs o TTS), porque la voz del generador pronuncia mal palabras con ñ o h muda.</li>
-            <li lang="en"><b>Voice-over added separately</b> (ElevenLabs or TTS), because the generator's voice mispronounces Spanish words.</li>
-            <li lang="es"><b>Revisión antes de pautar</b> con el predictor de viralidad de Higgsfield (puntaje de hook y retención), y variantes v2 para comparar.</li>
-            <li lang="en"><b>Pre-launch check</b> with Higgsfield's virality predictor (hook and retention scores), plus v2 variants to compare.</li>
-          </ul>
+      </article>
+
+      <article class="ad reveal" data-cat="belleza" tabindex="0" role="button" data-es="Limpiador de poros" data-en="Pore vacuum" data-ces="Belleza" data-cen="Beauty">
+        <div class="ad-media"><video muted playsinline loop preload="metadata" poster="media/ugc/pore_vacuum_v1.jpg" src="media/ugc/pore_vacuum_v1.mp4"></video><div class="ad-shade"></div>
+          <div class="ad-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></div>
+          <div class="ad-top"><span class="pill"><span lang="es">Belleza</span><span lang="en">Beauty</span></span><span class="pill">0:15</span></div>
+          <div class="ad-meta"><h3><span lang="es">Limpiador de poros</span><span lang="en">Pore vacuum</span></h3><p><span lang="es">Rutina de cuidado facial</span><span lang="en">Skincare routine</span></p></div>
+        </div>
+      </article>
+
+      <article class="ad reveal d1" data-cat="belleza" tabindex="0" role="button" data-es="Moldeador de cabello" data-en="Auto hair curler" data-ces="Belleza" data-cen="Beauty">
+        <div class="ad-media"><video muted playsinline loop preload="metadata" poster="media/ugc/moldeador_v1.jpg" src="media/ugc/moldeador_v1.mp4"></video><div class="ad-shade"></div>
+          <div class="ad-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></div>
+          <div class="ad-top"><span class="pill"><span lang="es">Belleza</span><span lang="en">Beauty</span></span><span class="pill">0:15</span></div>
+          <div class="ad-meta"><h3><span lang="es">Moldeador de cabello</span><span lang="en">Auto hair curler</span></h3><p><span lang="es">Hook de sorpresa</span><span lang="en">Surprise hook</span></p></div>
+        </div>
+      </article>
+
+      <article class="ad reveal d2" data-cat="belleza" tabindex="0" role="button" data-es="Faja moldeadora" data-en="Shaping girdle" data-ces="Belleza" data-cen="Beauty">
+        <div class="ad-media"><video muted playsinline loop preload="metadata" poster="media/ugc/faja_v1.jpg" src="media/ugc/faja_v1.mp4"></video><div class="ad-shade"></div>
+          <div class="ad-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></div>
+          <div class="ad-top"><span class="pill"><span lang="es">Belleza</span><span lang="en">Beauty</span></span><span class="pill">0:15</span></div>
+          <div class="ad-meta"><h3><span lang="es">Faja moldeadora</span><span lang="en">Shaping girdle</span></h3><p><span lang="es">Antes y después en cámara</span><span lang="en">On-camera before and after</span></p></div>
+        </div>
+      </article>
+
+      <article class="ad reveal" data-cat="hogar" tabindex="0" role="button" data-es="Difusor de aromas" data-en="Aroma diffuser" data-ces="Hogar" data-cen="Home">
+        <div class="ad-media"><video muted playsinline loop preload="metadata" poster="media/ugc/difusor_v1.jpg" src="media/ugc/difusor_v1.mp4"></video><div class="ad-shade"></div>
+          <div class="ad-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></div>
+          <div class="ad-top"><span class="pill"><span lang="es">Hogar</span><span lang="en">Home</span></span><span class="pill">0:15</span></div>
+          <div class="ad-meta"><h3><span lang="es">Difusor de aromas</span><span lang="en">Aroma diffuser</span></h3><p><span lang="es">Ambiente en casa</span><span lang="en">Home ambience</span></p></div>
+        </div>
+      </article>
+
+      <article class="ad reveal d1" data-cat="hogar" tabindex="0" role="button" data-es="Lámpara luna" data-en="Moon lamp" data-ces="Hogar" data-cen="Home">
+        <div class="ad-media"><video muted playsinline loop preload="metadata" poster="media/ugc/luna_v1.jpg" src="media/ugc/luna_v1.mp4"></video><div class="ad-shade"></div>
+          <div class="ad-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></div>
+          <div class="ad-top"><span class="pill"><span lang="es">Hogar</span><span lang="en">Home</span></span><span class="pill">0:15</span></div>
+          <div class="ad-meta"><h3><span lang="es">Lámpara luna</span><span lang="en">Moon lamp</span></h3><p><span lang="es">Producto para regalo</span><span lang="en">Giftable product</span></p></div>
+        </div>
+      </article>
+
+      <article class="ad reveal d2" data-cat="hogar" tabindex="0" role="button" data-es="Removedor de pelusas" data-en="Lint remover" data-ces="Hogar" data-cen="Home">
+        <div class="ad-media"><video muted playsinline loop preload="metadata" poster="media/ugc/removedor_v1.jpg" src="media/ugc/removedor_v1.mp4"></video><div class="ad-shade"></div>
+          <div class="ad-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></div>
+          <div class="ad-top"><span class="pill"><span lang="es">Hogar</span><span lang="en">Home</span></span><span class="pill">0:15</span></div>
+          <div class="ad-meta"><h3><span lang="es">Removedor de pelusas</span><span lang="en">Lint remover</span></h3><p><span lang="es">Demostración en uso real</span><span lang="en">Real-use demo</span></p></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Timeline -->
+    <div class="block">
+      <div class="block-head reveal">
+        <div>
+          <p class="eyebrow"><span lang="es">Método</span><span lang="en">Method</span></p>
+          <h2 style="font-size:clamp(26px,2.8vw,34px);margin:0"><span lang="es">Guion de respuesta directa en 5 tiempos</span><span lang="en">A 5-beat direct-response script</span></h2>
+        </div>
+        <p><span lang="es">Cada anuncio sigue problema → agitación → solución, con el producto en cámara antes del cierre.</span><span lang="en">Every ad follows problem → agitate → solve, with the product on camera before the close.</span></p>
+      </div>
+      <div class="timeline reveal" id="timeline">
+        <div class="tl-scale" aria-hidden="true"><span>0 s</span><span>5 s</span><span>10 s</span><span>15 s</span></div>
+        <div class="tl-bar" aria-hidden="true"><i></i></div>
+        <div class="tl-track">
+          <div class="tl-seg"><span class="t">0–2 s</span><h4>Hook</h4><p><span lang="es">Detiene el scroll con el problema en primer plano.</span><span lang="en">Stops the scroll with the problem up front.</span></p></div>
+          <div class="tl-seg"><span class="t">2–5 s</span><h4><span lang="es">Agitación</span><span lang="en">Agitate</span></h4><p><span lang="es">Hace sentir el dolor cotidiano.</span><span lang="en">Makes the everyday pain felt.</span></p></div>
+          <div class="tl-seg"><span class="t">5–9 s</span><h4><span lang="es">Solución</span><span lang="en">Solve</span></h4><p><span lang="es">El producto en uso real, en cámara y en contexto.</span><span lang="en">The product in real use, on camera and in context.</span></p></div>
+          <div class="tl-seg"><span class="t">9–12 s</span><h4><span lang="es">Resultado</span><span lang="en">Result</span></h4><p><span lang="es">Antes y después, con un beneficio concreto.</span><span lang="en">Before and after, with one concrete benefit.</span></p></div>
+          <div class="tl-seg"><span class="t">12–15 s</span><h4>CTA</h4><p><span lang="es">Oferta y llamado claro a comprar.</span><span lang="en">Offer and a clear call to buy.</span></p></div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- CORTO -->
-  <section id="corto">
-    <div class="wrap">
-      <p class="eyebrow">02</p>
-      <h2><span lang="es">Corto: clips verticales automáticos</span><span lang="en">Corto: automatic vertical clips</span></h2>
-      <p class="sub">
-        <span lang="es">Una app que construí (con Claude Code) y que convierte podcasts, entrevistas y streams largos en clips listos para TikTok, Reels y Shorts. La IA elige los mejores momentos, el encuadre sigue a quien habla y los subtítulos resaltan la palabra que se está diciendo. Todo se procesa en el Mac.</span>
-        <span lang="en">An app I built (with Claude Code) that turns long podcasts, interviews and streams into clips ready for TikTok, Reels and Shorts. AI picks the best moments, the framing follows whoever is speaking, and captions highlight the word being said. Everything runs locally on a Mac.</span>
-      </p>
-      <div class="flow">
-        <div class="step"><span class="n">1</span><b><span lang="es">Video largo</span><span lang="en">Long video</span></b><span lang="es">Enlace de YouTube, Twitch o Kick, o un archivo</span><span lang="en">YouTube, Twitch or Kick link, or a file</span></div>
-        <div class="step"><span class="n">2</span><b><span lang="es">Transcripción</span><span lang="en">Transcription</span></b><span lang="es">Whisper en local; un stream de 4 h en unos 20 min</span><span lang="en">Local Whisper; a 4-hour stream in ~20 min</span></div>
-        <div class="step"><span class="n">3</span><b><span lang="es">La IA elige</span><span lang="en">AI selects</span></b><span lang="es">Claude puntúa los momentos y escribe título y copy</span><span lang="en">Claude scores moments and writes title and caption</span></div>
-        <div class="step"><span class="n">4</span><b><span lang="es">Edición 9:16</span><span lang="en">9:16 edit</span></b><span lang="es">Sigue la cara de quien habla, pantalla dividida y subtítulos animados</span><span lang="en">Speaker face-tracking, split screen and animated captions</span></div>
-        <div class="step"><span class="n">5</span><b><span lang="es">Calendario</span><span lang="en">Scheduling</span></b><span lang="es">Cola por cuenta y nicho; n8n publica en TikTok, Instagram y Shorts</span><span lang="en">Queue per account and niche; n8n posts to TikTok, Instagram and Shorts</span></div>
+    <!-- Process -->
+    <div class="block">
+      <div class="block-head reveal">
+        <div>
+          <p class="eyebrow"><span lang="es">Producción</span><span lang="en">Production</span></p>
+          <h2 style="font-size:clamp(26px,2.8vw,34px);margin:0"><span lang="es">Cómo los produzco</span><span lang="en">How I produce them</span></h2>
+        </div>
       </div>
-      <div class="cols" style="margin-top:0">
-        <div class="card">
-          <h3><span lang="es">Qué resuelve</span><span lang="en">What it solves</span></h3>
-          <ul>
-            <li lang="es"><b>Podcasts y entrevistas:</b> de un episodio completo a 5 clips o más, sin edición manual.</li>
-            <li lang="en"><b>Podcasts and interviews:</b> from a full episode to 5+ clips with no manual editing.</li>
-            <li lang="es"><b>Streams de juego:</b> facecam arriba y juego abajo, con el hook en la unión.</li>
-            <li lang="en"><b>Gaming streams:</b> facecam on top, gameplay below, hook at the seam.</li>
-            <li lang="es"><b>Directos en emisión:</b> graba, revisa cada 10 minutos y entrega cada clip unos 15–25 minutos después del momento.</li>
-            <li lang="en"><b>Live streams:</b> records, reviews every 10 minutes and delivers each clip about 15–25 minutes after the moment.</li>
-            <li lang="es"><b>Ajustes de marca:</b> fuente, colores, tamaño y altura de los subtítulos.</li>
-            <li lang="en"><b>Brand settings:</b> caption font, colors, size and position.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3><span lang="es">Stack</span><span lang="en">Stack</span></h3>
-          <p><span lang="es">Python, FFmpeg, Whisper (MLX), detección de caras, Claude (Sonnet propone, Opus elige), interfaz web y API HTTP con webhooks. Construida con Claude Code.</span><span lang="en">Python, FFmpeg, Whisper (MLX), face detection, Claude (Sonnet proposes, Opus picks), web UI and an HTTP API with webhooks. Built with Claude Code.</span></p>
-          <p><span lang="es">Solo se clipea contenido de creadores que lo permiten, y cada clip se revisa antes de publicarlo.</span><span lang="en">I only clip creators who allow it, and every clip is reviewed before posting.</span></p>
-        </div>
+      <div class="process reveal">
+        <div class="proc"><span class="k">01 · Higgsfield</span><h3><span lang="es">Consistencia de personaje</span><span lang="en">Character consistency</span></h3><p><span lang="es">Una creadora virtual propia, idéntica en todas las piezas, para que la marca se reconozca en cada anuncio.</span><span lang="en">A custom virtual creator, identical across every piece, so the brand is recognizable in every ad.</span></p></div>
+        <div class="proc"><span class="k">02 · ElevenLabs</span><h3><span lang="es">Locución dedicada</span><span lang="en">Dedicated voice-over</span></h3><p><span lang="es">Voz natural producida aparte, con ritmo, entonación y pronunciación controlados para cada mercado.</span><span lang="en">Natural voice produced separately, with pacing, tone and pronunciation controlled for each market.</span></p></div>
+        <div class="proc"><span class="k">03 · CapCut</span><h3><span lang="es">Subtítulos en postproducción</span><span lang="en">Captions in post</span></h3><p><span lang="es">Subtítulos limpios y de marca añadidos al final, sin texto generado dentro del video.</span><span lang="en">Clean, on-brand captions added in post, with no generated text baked into the video.</span></p></div>
+        <div class="proc"><span class="k">04 · <span lang="es">Validación</span><span lang="en">Validation</span></span><h3><span lang="es">Hooks probados antes de pautar</span><span lang="en">Hooks tested before launch</span></h3><p><span lang="es">Cada hook se puntúa con el predictor de viralidad de Higgsfield, y las variantes v2 permiten comparar ángulos.</span><span lang="en">Every hook is scored with Higgsfield's virality predictor, and v2 variants let the team compare angles.</span></p></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- N8N -->
-  <section id="n8n">
-    <div class="wrap">
-      <p class="eyebrow">03</p>
-      <h2><span lang="es">Automatización con n8n</span><span lang="en">n8n automation</span></h2>
-      <p class="sub">
-        <span lang="es">Conecté Corto con n8n para que el contenido salga solo: n8n pide los clips por HTTP, recibe un webhook cuando están listos y publica a la hora programada. Hay reintentos, una clave para verificar el origen y control de duplicados.</span>
-        <span lang="en">I connected Corto to n8n so content ships on its own: n8n requests clips over HTTP, gets a webhook when they're ready and posts on schedule. There are retries, a secret header to verify the source and duplicate protection.</span>
-      </p>
-      <div class="cols" style="margin-top:0">
-        <pre>POST /api/v1/jobs
-{
-  "url": "https://youtu.be/…",
-  "max_clips": 5,
-  "min_score": 80,
-  "webhook_url": "https://n8n…/webhook/corto"
-}
-
-→ 202 { "job_id": "…" }
-→ webhook: job.completed
-   clips[]: video_url, youtube_title,
-            social_caption, viral_score</pre>
-        <div class="card">
-          <h3><span lang="es">Qué demuestra</span><span lang="en">What it shows</span></h3>
-          <ul>
-            <li lang="es"><b>Webhooks y APIs:</b> contrato JSON, estados del trabajo (en cola, procesando, completado, fallido) y callbacks.</li>
-            <li lang="en"><b>Webhooks and APIs:</b> JSON contract, job states (queued, processing, completed, failed) and callbacks.</li>
-            <li lang="es"><b>Publicación programada:</b> cuentas por nicho, horarios y reintentos por red sin duplicar publicaciones.</li>
-            <li lang="en"><b>Scheduled publishing:</b> accounts per niche, time slots and per-network retries without duplicate posts.</li>
-            <li lang="es"><b>Seguridad básica:</b> token Bearer, cabecera secreta y clave de idempotencia.</li>
-            <li lang="en"><b>Basic security:</b> Bearer token, secret header and idempotency key.</li>
-          </ul>
-        </div>
+<!-- ======================= 02 CORTO ======================= -->
+<section class="section alt" id="corto">
+  <div class="wrap">
+    <div class="sec-head" style="grid-template-columns:1fr">
+      <div class="reveal">
+        <p class="eyebrow"><span class="n">02</span><span lang="es">Producto propio</span><span lang="en">Own product</span></p>
+        <h2><span lang="es">Corto: clips verticales automáticos</span><span lang="en">Corto: automatic vertical clips</span></h2>
+        <p class="sub" style="max-width:760px">
+          <span lang="es">Una app que construí para convertir podcasts, entrevistas y streams largos en clips listos para TikTok, Reels y Shorts. La IA elige los mejores momentos, el encuadre sigue a quien habla y los subtítulos resaltan cada palabra. Procesamiento 100% local, rápido y sin costos recurrentes por minuto.</span>
+          <span lang="en">An app I built to turn long podcasts, interviews and streams into clips ready for TikTok, Reels and Shorts. AI picks the best moments, the framing follows whoever is speaking and captions highlight every word. 100% local processing: fast, with no recurring per-minute costs.</span>
+        </p>
       </div>
     </div>
-  </section>
 
-  <!-- FOCUSLAB -->
-  <section id="focuslab">
-    <div class="wrap">
-      <p class="eyebrow">04</p>
-      <h2><span lang="es">FocusLab: plataforma educativa con IA</span><span lang="en">FocusLab: AI-powered learning platform</span></h2>
-      <p class="sub">
-        <span lang="es">Una prueba vocacional de 12 días («¿Me gusta ser Personal Trainer?») con lecciones, videos, ejercicios interactivos y un Coach con voz e IA. Está diseñada para baja carga cognitiva: una sola tarea por pantalla e instrucciones en 3 pasos. El video tutorial lo produje con Remotion.</span>
-        <span lang="en">A 12-day career-discovery program ("Do I like being a Personal Trainer?") with lessons, videos, interactive exercises and an AI voice coach. Designed for low cognitive load: one task per screen and 3-step instructions. I produced the tutorial video with Remotion.</span>
-      </p>
-      <div class="cta"><a class="btn" href="https://focuslab-phi.vercel.app" target="_blank" rel="noopener"><span lang="es">Abrir la app</span><span lang="en">Open the app</span> ↗</a></div>
-      <div class="focus-media">
-        <video controls playsinline preload="none" poster="media/focuslab/tutorial.jpg" src="media/focuslab/tutorial.mp4"></video>
-        <img src="media/focuslab/movil.jpg" alt="FocusLab en el celular" loading="lazy">
-      </div>
-      <img src="media/focuslab/inicio.jpg" alt="FocusLab: plan de 2 semanas" loading="lazy" style="margin-top:14px;border-radius:12px;border:1px solid var(--line)">
-    </div>
-  </section>
+    <ol class="pipeline">
+      <li class="pipe reveal">
+        <div class="ix"><span>01</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></svg></span></div>
+        <h3><span lang="es">Video largo</span><span lang="en">Long video</span></h3>
+        <p><span lang="es">Enlace de YouTube, Twitch o Kick, o un archivo.</span><span lang="en">YouTube, Twitch or Kick link, or a file.</span></p>
+        <span class="badge">URL · MP4</span>
+      </li>
+      <li class="pipe reveal d1">
+        <div class="ix"><span>02</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg></span></div>
+        <h3><span lang="es">Transcripción</span><span lang="en">Transcription</span></h3>
+        <p><span lang="es">Whisper en local, con marcas de tiempo por palabra.</span><span lang="en">Local Whisper with word-level timestamps.</span></p>
+        <span class="badge ok">4 h → ~20 min</span>
+      </li>
+      <li class="pipe reveal d2">
+        <div class="ix"><span>03</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span></div>
+        <h3><span lang="es">Selección con IA</span><span lang="en">AI selection</span></h3>
+        <p><span lang="es">Claude puntúa los momentos y escribe título y copy.</span><span lang="en">Claude scores moments and writes title and caption.</span></p>
+        <span class="badge">viral_score</span>
+      </li>
+      <li class="pipe reveal d3">
+        <div class="ix"><span>04</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10 17h4"/></svg></span></div>
+        <h3><span lang="es">Edición 9:16</span><span lang="en">9:16 edit</span></h3>
+        <p><span lang="es">Sigue la cara de quien habla, pantalla dividida y subtítulos animados.</span><span lang="en">Speaker tracking, split screen and animated captions.</span></p>
+        <span class="badge">1080 × 1920</span>
+      </li>
+      <li class="pipe reveal d3">
+        <div class="ix"><span>05</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span></div>
+        <h3><span lang="es">Calendario</span><span lang="en">Scheduling</span></h3>
+        <p><span lang="es">Cola por cuenta y nicho; n8n publica a la hora programada.</span><span lang="en">Queue per account and niche; n8n posts on schedule.</span></p>
+        <span class="badge ok">TikTok · IG · Shorts</span>
+      </li>
+    </ol>
 
-  <!-- COMO TRABAJO -->
-  <section id="trabajo">
-    <div class="wrap">
-      <h2><span lang="es">Cómo trabajo</span><span lang="en">How I work</span></h2>
-      <div class="cols" style="margin-top:18px">
-        <div class="card">
-          <ul>
-            <li lang="es"><b>Asíncrono:</b> brief por escrito, avances y entregas por Slack, Notion, Drive o correo.</li>
-            <li lang="en"><b>Async:</b> written brief, updates and delivery via Slack, Notion, Drive or email.</li>
-            <li lang="es"><b>Por lotes y con variantes:</b> varios hooks por concepto para que el equipo de pauta pueda probar.</li>
-            <li lang="en"><b>Batches with variants:</b> several hooks per concept so the media team can test.</li>
-            <li lang="es"><b>Revisión de calidad:</b> subtítulos sin errores, audio limpio y formatos por plataforma.</li>
-            <li lang="en"><b>Quality check:</b> error-free captions, clean audio and per-platform formats.</li>
-            <li lang="es"><b>IA donde ahorra tiempo</b>, con criterio humano en cada pieza que se entrega.</li>
-            <li lang="en"><b>AI where it saves time</b>, with human judgment on every deliverable.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3><span lang="es">Herramientas</span><span lang="en">Tools</span></h3>
-          <div class="tools">
-            <span>Higgsfield</span><span>ElevenLabs</span><span>CapCut</span><span>Canva</span><span>n8n</span><span>Claude Code</span><span>Whisper</span><span>FFmpeg</span><span>Remotion</span><span>Gemini</span><span>Webhooks / APIs</span>
+    <div class="corto-grid">
+      <!-- Preview: set data-src to a clip with permission to show it -->
+      <div class="preview reveal" id="cortoPreview" data-src="" data-poster="">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="demo" id="cortoDemo" aria-hidden="true">
+              <div class="sceneA"><div class="silh a"></div><div class="shoulders"></div></div>
+              <div class="sceneB"></div>
+              <div class="track"></div>
+              <div class="hud"><span class="rec"><i></i>AUTO-REFRAME</span><span>9:16</span></div>
+              <div class="cap" lang="es"><span>Esto</span><span>lo</span><span>cambió</span><span>todo</span></div>
+              <div class="cap" lang="en"><span>This</span><span>changed</span><span>everything</span></div>
+              <div class="soon"><span lang="es">Vista previa ilustrativa · clip de muestra en preparación</span><span lang="en">Illustrative preview · sample clip in progress</span></div>
+            </div>
+            <div class="phone-island" aria-hidden="true"></div>
           </div>
         </div>
       </div>
+
+      <div class="reveal d1">
+        <h3 style="font-size:22px;margin-bottom:18px"><span lang="es">Qué resuelve</span><span lang="en">What it solves</span></h3>
+        <ul class="info-list">
+          <li><b><span lang="es">Podcasts y entrevistas</span><span lang="en">Podcasts &amp; interviews</span></b><span><span lang="es">De un episodio completo a 5 clips o más, sin edición manual.</span><span lang="en">From a full episode to 5+ clips with no manual editing.</span></span></li>
+          <li><b><span lang="es">Streams de juego</span><span lang="en">Gaming streams</span></b><span><span lang="es">Facecam arriba y juego abajo, con el hook en la unión.</span><span lang="en">Facecam on top, gameplay below, hook at the seam.</span></span></li>
+          <li><b><span lang="es">Directos en emisión</span><span lang="en">Live streams</span></b><span><span lang="es">Graba, revisa cada 10 minutos y entrega cada clip unos 15–25 minutos después del momento.</span><span lang="en">Records, reviews every 10 minutes and delivers each clip about 15–25 minutes after the moment.</span></span></li>
+          <li><b><span lang="es">Flujo de calidad</span><span lang="en">Quality flow</span></b><span><span lang="es">Ajustes de marca para los subtítulos (fuente, colores, tamaño y altura) y revisión de cada clip antes de publicarlo.</span><span lang="en">Brand settings for captions (font, colors, size and position) and a review of every clip before it goes live.</span></span></li>
+        </ul>
+        <div class="stack">
+          <h3>Stack</h3>
+          <div class="chips"><span>Python</span><span>FFmpeg</span><span>Whisper (MLX)</span><span lang="es">Detección de caras</span><span lang="en">Face detection</span><span>Claude · Sonnet + Opus</span><span lang="es">Interfaz web</span><span lang="en">Web UI</span><span>API HTTP + webhooks</span></div>
+        </div>
+      </div>
     </div>
-  </section>
+
+    <p class="footnote reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span><span lang="es">Solo se procesa contenido de creadores que lo autorizan, y cada clip pasa por revisión antes de publicarse.</span><span lang="en">Only content from creators who allow it is processed, and every clip is reviewed before it is published.</span></span>
+    </p>
+  </div>
+</section>
+
+<!-- ======================= 03 N8N ======================= -->
+<section class="section" id="n8n">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal">
+        <p class="eyebrow"><span class="n">03</span><span lang="es">Automatización</span><span lang="en">Automation</span></p>
+        <h2><span lang="es">Automatización con n8n</span><span lang="en">n8n automation</span></h2>
+        <p class="sub">
+          <span lang="es">Conecté Corto con n8n para que el contenido salga solo: n8n pide los clips por HTTP, recibe un webhook cuando están listos y publica a la hora programada.</span>
+          <span lang="en">I connected Corto to n8n so content ships on its own: n8n requests clips over HTTP, receives a webhook when they're ready and posts on schedule.</span>
+        </p>
+      </div>
+      <p class="sub reveal d1" style="font-size:15px">
+        <span lang="es">De un enlace a publicaciones programadas en tres redes, sin pasos manuales entre medio.</span>
+        <span lang="en">From a single link to scheduled posts on three networks, with no manual steps in between.</span>
+      </p>
+    </div>
+
+    <div class="canvas reveal" role="img" data-aria-es="Flujo: Trigger HTTP, Motor Corto, Webhook Callback, Publicación multi-red" data-aria-en="Flow: HTTP trigger, Corto engine, webhook callback, multi-network publishing" aria-label="Flujo: Trigger HTTP, Motor Corto, Webhook Callback, Publicación multi-red">
+      <span class="canvas-legend">workflow · corto-publisher</span>
+      <div class="nodes">
+        <div class="node"><span class="port l"></span><span class="port r"></span><span class="flowdot"></span>
+          <div class="head"><span class="nico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Trigger HTTP</h3></div>
+          <p><span lang="es">n8n envía el enlace del video y las reglas del lote.</span><span lang="en">n8n sends the video link and the batch rules.</span></p>
+          <span class="badge">POST /api/v1/jobs</span>
+        </div>
+        <div class="node"><span class="port l"></span><span class="port r"></span><span class="flowdot"></span>
+          <div class="head"><span class="nico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><h3><span lang="es">Motor Corto</span><span lang="en">Corto engine</span></h3></div>
+          <p><span lang="es">Transcribe, elige los momentos y edita los clips.</span><span lang="en">Transcribes, picks the moments and edits the clips.</span></p>
+          <span class="badge">queued → processing</span>
+        </div>
+        <div class="node"><span class="port l"></span><span class="port r"></span><span class="flowdot"></span>
+          <div class="head"><span class="nico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span><h3>Webhook Callback</h3></div>
+          <p><span lang="es">Avisa a n8n con los clips, títulos y copys listos.</span><span lang="en">Notifies n8n with the clips, titles and captions.</span></p>
+          <span class="badge ok">job.completed</span>
+        </div>
+        <div class="node"><span class="port l"></span><span class="port r"></span>
+          <div class="head"><span class="nico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg></span><h3><span lang="es">Publicación multi-red</span><span lang="en">Multi-network publishing</span></h3></div>
+          <p><span lang="es">Publica en horario, con reintentos por red.</span><span lang="en">Posts on schedule, with per-network retries.</span></p>
+          <span class="badge">TikTok · IG · Shorts</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="n8n-grid">
+      <div class="term reveal">
+        <div class="term-bar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="term-title"><span class="m">POST</span><span class="p">/api/v1/jobs</span></span>
+          <span class="badge ok">202 Accepted</span>
+        </div>
+<pre><code><span class="c-c">// Request · n8n → Corto</span>
+<span class="c-h">Authorization</span><span class="c-p">:</span> Bearer <span class="c-s">••••••••</span>
+<span class="c-p">{</span>
+  <span class="c-k">"url"</span><span class="c-p">:</span> <span class="c-s">"https://youtu.be/…"</span><span class="c-p">,</span>
+  <span class="c-k">"max_clips"</span><span class="c-p">:</span> <span class="c-n">5</span><span class="c-p">,</span>
+  <span class="c-k">"min_score"</span><span class="c-p">:</span> <span class="c-n">80</span><span class="c-p">,</span>
+  <span class="c-k">"webhook_url"</span><span class="c-p">:</span> <span class="c-s">"https://n8n…/webhook/corto"</span>
+<span class="c-p">}</span>
+
+<span class="c-c">// 202 Accepted</span>
+<span class="c-p">{</span> <span class="c-k">"job_id"</span><span class="c-p">:</span> <span class="c-s">"j_8f2c…"</span> <span class="c-p">}</span>
+
+<span class="c-c">// Webhook · Corto → n8n</span>
+<span class="c-h">X-Corto-Secret</span><span class="c-p">:</span> <span class="c-s">••••••••</span>
+<span class="c-p">{</span>
+  <span class="c-k">"event"</span><span class="c-p">:</span> <span class="c-s">"job.completed"</span><span class="c-p">,</span>
+  <span class="c-k">"clips"</span><span class="c-p">: [{</span>
+    <span class="c-k">"video_url"</span><span class="c-p">:</span> <span class="c-s">"…/clip-01.mp4"</span><span class="c-p">,</span>
+    <span class="c-k">"youtube_title"</span><span class="c-p">:</span> <span class="c-s">"…"</span><span class="c-p">,</span>
+    <span class="c-k">"social_caption"</span><span class="c-p">:</span> <span class="c-s">"…"</span><span class="c-p">,</span>
+    <span class="c-k">"viral_score"</span><span class="c-p">:</span> <span class="c-n">87</span>
+  <span class="c-p">}]</span>
+<span class="c-p">}</span></code></pre>
+      </div>
+
+      <div class="arch reveal d1">
+        <h3><span lang="es">Arquitectura en producción</span><span lang="en">Production architecture</span></h3>
+        <p><span lang="es">Lo que hace que el flujo sea confiable sin supervisión.</span><span lang="en">What makes the flow reliable without supervision.</span></p>
+        <div class="arch-item"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg></span><div><b><span lang="es">Webhooks y APIs</span><span lang="en">Webhooks &amp; APIs</span></b><span><span lang="es">Contrato JSON, estados del trabajo (en cola, procesando, completado, fallido) y callbacks.</span><span lang="en">JSON contract, job states (queued, processing, completed, failed) and callbacks.</span></span></div></div>
+        <div class="arch-item"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span><div><b><span lang="es">Publicación programada</span><span lang="en">Scheduled publishing</span></b><span><span lang="es">Cuentas por nicho, horarios y reintentos por red sin duplicar publicaciones.</span><span lang="en">Accounts per niche, time slots and per-network retries without duplicate posts.</span></span></div></div>
+        <div class="arch-item"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b><span lang="es">Seguridad</span><span lang="en">Security</span></b><span><span lang="es">Token Bearer, cabecera secreta para verificar el origen y clave de idempotencia.</span><span lang="en">Bearer token, a secret header to verify the source, and an idempotency key.</span></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 04 FOCUSLAB ======================= -->
+<section class="section alt" id="focuslab">
+  <div class="wrap">
+    <div class="fl-head">
+      <div class="reveal">
+        <p class="eyebrow"><span class="n">04</span><span lang="es">Plataforma web</span><span lang="en">Web platform</span></p>
+        <h2><span lang="es">FocusLab: plataforma educativa con IA</span><span lang="en">FocusLab: AI-powered learning platform</span></h2>
+        <p class="sub">
+          <span lang="es">Una prueba vocacional de 12 días («¿Me gusta ser Personal Trainer?») con lecciones, videos, ejercicios interactivos y un Coach con voz e IA. Diseñada para baja carga cognitiva: una sola tarea por pantalla e instrucciones en 3 pasos.</span>
+          <span lang="en">A 12-day career-discovery program ("Do I like being a Personal Trainer?") with lessons, videos, interactive exercises and an AI voice coach. Designed for low cognitive load: one task per screen and 3-step instructions.</span>
+        </p>
+      </div>
+      <div class="fl-side reveal d1">
+        <div class="feat">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3zM9.5 21h5"/></svg><span lang="es">Diseño de baja carga cognitiva</span><span lang="en">Low cognitive-load design</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span lang="es">Coach con voz IA</span><span lang="en">AI voice coach</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></svg><span lang="es">Tutorial en Remotion</span><span lang="en">Remotion tutorial</span></div>
+        </div>
+        <a class="btn btn-primary btn-lg" href="https://focuslab-phi.vercel.app" target="_blank" rel="noopener"><span lang="es">Abrir la app</span><span lang="en">Open the app</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+
+    <div class="showcase reveal">
+      <div class="tabs" role="tablist" data-aria-es="Pantallas de FocusLab" data-aria-en="FocusLab screens" aria-label="Pantallas de FocusLab">
+        <button role="tab" id="t-dash" aria-controls="p-dash" aria-selected="true"><span lang="es">Dashboard y energía</span><span lang="en">Dashboard &amp; energy</span></button>
+        <button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1"><span lang="es">Plan de 2 semanas</span><span lang="en">2-week plan</span></button>
+        <button role="tab" id="t-coach" aria-controls="p-coach" aria-selected="false" tabindex="-1"><span lang="es">Coach con voz IA</span><span lang="en">AI voice coach</span></button>
+        <button role="tab" id="t-video" aria-controls="p-video" aria-selected="false" tabindex="-1"><span lang="es">Tutorial en Remotion</span><span lang="en">Remotion tutorial</span></button>
+      </div>
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <a class="url" href="https://focuslab-phi.vercel.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>focuslab-phi.vercel.app</a>
+          <span class="bar-spacer" aria-hidden="true"></span>
+        </div>
+        <div class="stage">
+          <div class="panel on" id="p-dash" role="tabpanel" aria-labelledby="t-dash">
+            <img src="media/focuslab/dashboard.jpg" width="1440" height="900" loading="lazy" data-alt-es="FocusLab: inicio con batería mental, racha, nivel y meta del día" data-alt-en="FocusLab: home with mental battery, streak, level and daily goal" alt="FocusLab: inicio con batería mental, racha, nivel y meta del día">
+            <button class="zoom" type="button" data-zoom="media/focuslab/dashboard.jpg" data-aria-es="Ampliar captura" data-aria-en="Enlarge screenshot" aria-label="Ampliar captura"></button>
+          </div>
+          <div class="panel" id="p-plan" role="tabpanel" aria-labelledby="t-plan">
+            <img src="media/focuslab/plan.jpg" width="1440" height="900" loading="lazy" data-alt-es="FocusLab: plan de 2 semanas con los 12 días y las tarjetas del día" data-alt-en="FocusLab: 2-week plan with the 12 days and today's cards" alt="FocusLab: plan de 2 semanas con los 12 días y las tarjetas del día">
+            <button class="zoom" type="button" data-zoom="media/focuslab/plan.jpg" data-aria-es="Ampliar captura" data-aria-en="Enlarge screenshot" aria-label="Ampliar captura"></button>
+          </div>
+          <div class="panel" id="p-coach" role="tabpanel" aria-labelledby="t-coach">
+            <img src="media/focuslab/coach.jpg" width="1440" height="900" loading="lazy" data-alt-es="FocusLab: lección con el Coach que explica en voz alta" data-alt-en="FocusLab: lesson with the Coach explaining out loud" alt="FocusLab: lección con el Coach que explica en voz alta">
+            <button class="zoom" type="button" data-zoom="media/focuslab/coach.jpg" data-aria-es="Ampliar captura" data-aria-en="Enlarge screenshot" aria-label="Ampliar captura"></button>
+          </div>
+          <div class="panel" id="p-video" role="tabpanel" aria-labelledby="t-video">
+            <img src="media/focuslab/tutorial.jpg" width="1280" height="720" loading="lazy" alt="">
+            <button class="zoom" type="button" id="tutorialBtn" style="cursor:pointer" data-aria-es="Ver el video tutorial" data-aria-en="Watch the tutorial video" aria-label="Ver el video tutorial"></button>
+            <span class="playbig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>
+            <span class="pill dur">1:21</span>
+          </div>
+        </div>
+      </div>
+      <p class="fl-cap" id="flCap"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= COMO TRABAJO ======================= -->
+<section class="section" id="trabajo">
+  <div class="wrap">
+    <div class="sec-head" style="grid-template-columns:1fr;margin-bottom:40px">
+      <div class="reveal">
+        <p class="eyebrow"><span lang="es">Proceso</span><span lang="en">Process</span></p>
+        <h2><span lang="es">Cómo trabajo</span><span lang="en">How I work</span></h2>
+      </div>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span>
+        <h3><span lang="es">Asíncrono</span><span lang="en">Async</span></h3><p><span lang="es">Brief por escrito, avances y entregas por Slack, Notion, Drive o correo.</span><span lang="en">Written brief, updates and delivery via Slack, Notion, Drive or email.</span></p></div>
+      <div class="pillar reveal d1"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+        <h3><span lang="es">Por lotes y con variantes</span><span lang="en">Batches with variants</span></h3><p><span lang="es">Varios hooks por concepto para que el equipo de pauta pueda probar.</span><span lang="en">Several hooks per concept so the media team can test.</span></p></div>
+      <div class="pillar reveal d2"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
+        <h3><span lang="es">Revisión de calidad</span><span lang="en">Quality check</span></h3><p><span lang="es">Subtítulos sin errores, audio limpio y formatos por plataforma.</span><span lang="en">Error-free captions, clean audio and per-platform formats.</span></p></div>
+      <div class="pillar reveal d3"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span>
+        <h3><span lang="es">IA + criterio humano</span><span lang="en">AI + human judgment</span></h3><p><span lang="es">IA donde ahorra tiempo, con criterio humano en cada pieza que se entrega.</span><span lang="en">AI where it saves time, with human judgment on every deliverable.</span></p></div>
+    </div>
+    <div class="toolgroups">
+      <div class="tg reveal"><h3>Video &amp; IA</h3><div class="chips"><span>Higgsfield</span><span>ElevenLabs</span><span>CapCut</span><span>Canva</span><span>Remotion</span></div></div>
+      <div class="tg reveal d1"><h3><span lang="es">Automatización</span><span lang="en">Automation</span></h3><div class="chips"><span>n8n</span><span>Webhooks / APIs</span><span>Whisper</span><span>FFmpeg</span></div></div>
+      <div class="tg reveal d2"><h3><span lang="es">Desarrollo</span><span lang="en">Development</span></h3><div class="chips"><span>Claude Code</span><span>Python</span><span>Next.js</span><span>Gemini API</span><span>Vercel</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CIERRE ======================= -->
+<section class="closing" id="contacto">
+  <div class="wrap">
+    <div class="close-card reveal">
+      <p class="eyebrow" style="justify-content:center"><span class="dot" aria-hidden="true"></span><span lang="es">Disponible ahora</span><span lang="en">Available now</span></p>
+      <h2><span lang="es">¿Trabajamos juntos?</span><span lang="en">Let's work together</span></h2>
+      <p class="sub">
+        <span lang="es">Disponible para roles remotos (tiempo completo, medio tiempo) o paquetes de entregables. Trabajo en modalidad asíncrona (GMT-5) con respuesta rápida por correo o Slack.</span>
+        <span lang="en">Available for remote roles (full-time, part-time) or deliverable packages. I work async (GMT-5) and reply fast by email or Slack.</span>
+      </p>
+      <div class="cta-row">
+        <button class="btn btn-primary btn-lg copy-email" type="button" data-label="long">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          <span class="lbl"><span lang="es">Copiar email</span><span lang="en">Copy email</span></span>
+        </button>
+        <a class="btn btn-lg" href="mailto:castillomartinezjesusdavid0@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span lang="es">Escribir ahora</span><span lang="en">Write now</span></a>
+        <a class="btn btn-lg" href="cv/CV_Jesus_Castillo_ES.pdf" lang="es" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar CV (PDF)</a>
+        <a class="btn btn-lg" href="cv/CV_Jesus_Castillo_EN.pdf" lang="en" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download CV (PDF)</a>
+        <a class="btn btn-lg" href="https://www.linkedin.com/in/jes%C3%BAs-david-castillo-mart%C3%ADnez-400aab3b0/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+      </div>
+      <p class="email-line">castillomartinezjesusdavid0@gmail.com</p>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer id="contacto">
+<footer>
   <div class="wrap">
-    <h2><span lang="es">¿Hablamos por escrito?</span><span lang="en">Let's talk in writing</span></h2>
-    <p><span lang="es">Disponible para trabajo remoto de tiempo completo, medio tiempo o por proyecto. Respondo por correo.</span><span lang="en">Available for remote full-time, part-time or project work. I reply by email.</span></p>
-    <div class="cta">
-      <a class="btn primary" href="mailto:castillomartinezjesusdavid0@gmail.com">castillomartinezjesusdavid0@gmail.com</a>
-      <a class="btn" href="cv/CV_Jesus_Castillo_ES.pdf" lang="es" download>CV (PDF)</a>
-      <a class="btn" href="cv/CV_Jesus_Castillo_EN.pdf" lang="en" download>CV (PDF)</a>
-    </div>
+    <span>© 2026 Jesús David Castillo · <span lang="es">Remoto, GMT-5</span><span lang="en">Remote, GMT-5</span></span>
+    <a href="#top"><span lang="es">Volver arriba ↑</span><span lang="en">Back to top ↑</span></a>
   </div>
 </footer>
 
+<!-- ======================= LIGHTBOX ======================= -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-hidden="true" data-mode="v916" aria-labelledby="lbTitle">
+  <div class="lb-bg" data-close></div>
+  <button class="lb-close" type="button" data-close data-aria-es="Cerrar" data-aria-en="Close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="lb-nav lb-prev" type="button" data-step="-1" data-aria-es="Anuncio anterior" data-aria-en="Previous ad" aria-label="Anuncio anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button class="lb-nav lb-next" type="button" data-step="1" data-aria-es="Anuncio siguiente" data-aria-en="Next ad" aria-label="Anuncio siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  <div class="lb-box">
+    <div class="lb-frame">
+      <video id="lbVideo" playsinline preload="metadata"></video>
+      <img id="lbImg" alt="">
+      <button class="lb-tap" id="lbTap" type="button" tabindex="-1" aria-hidden="true"></button>
+      <div class="lb-ctrl">
+        <button class="ic" id="lbPlay" type="button" data-on="false" data-aria-es="Reproducir o pausar" data-aria-en="Play or pause" aria-label="Reproducir o pausar">
+          <svg class="a" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>
+          <svg class="b" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg>
+        </button>
+        <div class="seek" id="lbSeek" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-aria-es="Progreso" data-aria-en="Progress" aria-label="Progreso"><i></i><b></b></div>
+        <span class="time" id="lbTime">0:00 / 0:00</span>
+        <button class="ic" id="lbMute" type="button" data-on="false" data-aria-es="Silenciar" data-aria-en="Mute" aria-label="Silenciar">
+          <svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+          <svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="lb-info"><strong id="lbTitle"></strong><span id="lbSub"></span><span class="lb-hint">ESC · ← →</span></div>
+  </div>
+</div>
+
 <script>
-  (function(){
-    var root=document.documentElement;
-    function setLang(l){
-      root.setAttribute('data-lang',l); root.setAttribute('lang',l);
-      document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.set===l));});
-      try{localStorage.setItem('lang',l);}catch(e){}
+(function(){
+  var root=document.documentElement;
+  var EMAIL='castillomartinezjesusdavid0@gmail.com';
+  var T={
+    es:{copied:'Copiado ✓',copiedLong:'¡Copiado!',ads:function(n){return n+(n===1?' anuncio':' anuncios')},
+        title:'Jesús David Castillo — Anuncios UGC con IA, clips y automatización',
+        caps:['Inicio con la batería mental del día, racha, nivel y la meta de hoy.','Prueba vocacional de 12 días: cada día trae 2 lecciones y 1 trabajo práctico.','El Coach explica cada lección en voz alta (Gemini TTS) y responde dudas por chat.','Video tutorial de 1 min 21 s, producido con Remotion. Toca para verlo con sonido.'],
+        soundOn:'Desactivar sonido',soundOff:'Activar sonido',mute:'Silenciar',unmute:'Activar sonido',tutorial:'Tutorial de FocusLab',tutorialSub:'Producido con Remotion'},
+    en:{copied:'Copied ✓',copiedLong:'Copied!',ads:function(n){return n+(n===1?' ad':' ads')},
+        title:'Jesús David Castillo — AI UGC ads, clips & automation',
+        caps:['Home with today\'s mental battery, streak, level and daily goal.','12-day career test: each day brings 2 lessons and 1 hands-on task.','The Coach explains every lesson out loud (Gemini TTS) and answers questions in chat.','A 1 min 21 s tutorial video, produced with Remotion. Tap to watch with sound.'],
+        soundOn:'Turn sound off',soundOff:'Turn sound on',mute:'Mute',unmute:'Unmute',tutorial:'FocusLab tutorial',tutorialSub:'Produced with Remotion'}
+  };
+  var L='es';
+  function t(k){return T[L][k]}
+
+  /* ---------- Language ---------- */
+  function setLang(l){
+    L=l; root.setAttribute('data-lang',l); root.setAttribute('lang',l); document.title=t('title');
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l));});
+    document.querySelectorAll('[data-aria-'+l+']').forEach(function(el){el.setAttribute('aria-label',el.getAttribute('data-aria-'+l));});
+    document.querySelectorAll('[data-alt-'+l+']').forEach(function(el){el.setAttribute('alt',el.getAttribute('data-alt-'+l));});
+    syncHeroTitle(); updateCount(); updateFlCap(); syncSoundLabel(); syncLbLabels();
+    if(lbOpen) fillLbInfo();
+    try{localStorage.setItem('lang',l);}catch(e){}
+  }
+
+  /* ---------- Nav state ---------- */
+  var nav=document.getElementById('nav');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>12);}
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* ---------- Copy email ---------- */
+  function copyText(s){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(s);}
+    return new Promise(function(res,rej){var ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');res();}catch(e){rej(e);}document.body.removeChild(ta);});
+  }
+  document.querySelectorAll('.copy-email').forEach(function(btn){
+    var lbl=btn.querySelector('.lbl'), orig=lbl.innerHTML, timer;
+    btn.addEventListener('click',function(){
+      copyText(EMAIL).then(function(){
+        clearTimeout(timer);
+        btn.classList.add('copied');
+        lbl.textContent=btn.dataset.label==='long'?t('copiedLong'):t('copied');
+        timer=setTimeout(function(){btn.classList.remove('copied');lbl.innerHTML=orig;},2200);
+      },function(){location.href='mailto:'+EMAIL;});
+    });
+  });
+
+  /* ---------- Hero player ---------- */
+  var hv=document.getElementById('heroVideo'), hs=document.getElementById('heroSound'), heroTitle=document.getElementById('heroTitle');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var heroWanted=!reduce;
+  function playHero(){ if(heroWanted&&!lbOpen){var p=hv.play(); if(p&&p.catch)p.catch(function(){});} }
+  function syncSoundLabel(){hs.setAttribute('aria-label',hs.getAttribute('aria-pressed')==='true'?t('soundOn'):t('soundOff'));}
+  hs.addEventListener('click',function(){
+    var on=hs.getAttribute('aria-pressed')!=='true';
+    hv.muted=!on; hs.setAttribute('aria-pressed',String(on)); syncSoundLabel();
+    if(on){heroWanted=true; playHero();}
+  });
+  var picks=document.querySelectorAll('.picker button');
+  function syncHeroTitle(){var cur=document.querySelector('.picker button[aria-pressed="true"]'); if(cur) heroTitle.textContent=cur.dataset[L];}
+  picks.forEach(function(b){
+    b.addEventListener('click',function(){
+      if(b.getAttribute('aria-pressed')==='true')return;
+      picks.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+      hv.poster=b.dataset.poster; hv.src=b.dataset.src; hv.currentTime=0; heroWanted=true; syncHeroTitle(); playHero();
+    });
+  });
+  // Play only when visible
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting) playHero(); else hv.pause(); });},{threshold:.25}).observe(hv);
+  } else playHero();
+
+  /* ---------- UGC grid ---------- */
+  var cards=[].slice.call(document.querySelectorAll('.ad'));
+  var canHover=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var filter='all';
+  function visibleCards(){return cards.filter(function(c){return !c.classList.contains('hide');});}
+  function updateCount(){var n=visibleCards().length; document.getElementById('adCount').textContent=T[L].ads(n);}
+  document.querySelectorAll('.filters button').forEach(function(b){
+    b.addEventListener('click',function(){
+      filter=b.dataset.f;
+      document.querySelectorAll('.filters button').forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+      cards.forEach(function(c){
+        var show=filter==='all'||c.dataset.cat===filter;
+        c.classList.toggle('hide',!show);
+        if(show){c.classList.add('in');}
+      });
+      updateCount();
+    });
+  });
+  cards.forEach(function(c){
+    var v=c.querySelector('video');
+    if(canHover){
+      c.addEventListener('mouseenter',function(){ if(lbOpen)return; v.muted=true; var p=v.play(); if(p&&p.catch)p.catch(function(){}); c.classList.add('previewing'); });
+      c.addEventListener('mouseleave',function(){ v.pause(); try{v.currentTime=0;}catch(e){} c.classList.remove('previewing'); });
     }
-    var saved=null; try{saved=localStorage.getItem('lang');}catch(e){}
-    var q=new URLSearchParams(location.search).get('lang');
-    setLang(q==='en'||q==='es'?q:(saved||((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en')));
-    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set);});});
-    document.querySelectorAll('video').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('video').forEach(function(o){if(o!==v)o.pause();});});});
-  })();
+    c.addEventListener('click',function(e){ if(e.target.closest('.vswitch'))return; openAd(c); });
+    c.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&!e.target.closest('.vswitch')){e.preventDefault(); openAd(c);} });
+  });
+  // Almohada v1/v2 switch
+  document.querySelectorAll('.vswitch').forEach(function(sw){
+    var card=sw.closest('.ad'), v=card.querySelector('video');
+    sw.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click',function(e){
+        e.stopPropagation();
+        var ver=b.dataset.v; if(sw.dataset.v===ver)return;
+        sw.dataset.v=ver; card.dataset.version=ver;
+        sw.querySelectorAll('button').forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+        var base=v.dataset['v'+ver]; v.poster=base+'.jpg'; v.src=base+'.mp4';
+        if(card.classList.contains('previewing')){var p=v.play(); if(p&&p.catch)p.catch(function(){});}
+      });
+    });
+  });
+
+  /* ---------- Lightbox ---------- */
+  var lb=document.getElementById('lb'), lv=document.getElementById('lbVideo'), li=document.getElementById('lbImg');
+  var lbPlay=document.getElementById('lbPlay'), lbMute=document.getElementById('lbMute'), seek=document.getElementById('lbSeek'), timeEl=document.getElementById('lbTime');
+  var lbOpen=false, lbCard=null, lbCtx=null, lastFocus=null;
+  function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+  function pauseAll(){document.querySelectorAll('video').forEach(function(v){if(v!==lv)v.pause();});}
+  function syncLbLabels(){
+    lbMute.setAttribute('aria-label',lv.muted?t('unmute'):t('mute'));
+  }
+  function fillLbInfo(){
+    var tt=document.getElementById('lbTitle'), sub=document.getElementById('lbSub');
+    if(lbCtx==='ad'&&lbCard){
+      var ver=lbCard.dataset.version;
+      tt.textContent=lbCard.dataset[L]+(ver?' · v'+ver:'');
+      sub.textContent=lbCard.dataset['c'+L];
+    } else if(lbCtx==='tutorial'){ tt.textContent=t('tutorial'); sub.textContent=t('tutorialSub'); }
+    else { tt.textContent='FocusLab'; sub.textContent='focuslab-phi.vercel.app'; }
+  }
+  function showLb(mode){
+    lastFocus=document.activeElement; pauseAll();
+    lb.dataset.mode=mode; lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); lbOpen=true;
+    document.body.style.overflow='hidden'; fillLbInfo();
+    setTimeout(function(){lb.querySelector('.lb-close').focus();},50);
+  }
+  function loadVideo(src,poster){
+    lv.pause(); lv.poster=poster||''; lv.src=src; lv.muted=false; lbMute.dataset.on='false'; syncLbLabels();
+    var p=lv.play(); if(p&&p.catch)p.catch(function(){lbPlay.dataset.on='false';});
+  }
+  function openAd(card){
+    lbCard=card; lbCtx='ad';
+    var v=card.querySelector('video'); v.pause(); card.classList.remove('previewing');
+    showLb('v916'); loadVideo(v.getAttribute('src'),v.getAttribute('poster'));
+  }
+  function step(d){
+    var vis=visibleCards(); if(!lbCard||vis.length<2)return;
+    var i=vis.indexOf(lbCard); openAdSwap(vis[(i+d+vis.length)%vis.length]);
+  }
+  function openAdSwap(card){ lbCard=card; var v=card.querySelector('video'); fillLbInfo(); loadVideo(v.getAttribute('src'),v.getAttribute('poster')); }
+  function closeLb(){
+    if(!lbOpen)return;
+    lv.pause(); lv.removeAttribute('src'); lv.load();
+    lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); lbOpen=false; document.body.style.overflow='';
+    if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true});
+    playHero();
+  }
+  lb.querySelectorAll('[data-close]').forEach(function(el){el.addEventListener('click',closeLb);});
+  lb.querySelectorAll('[data-step]').forEach(function(el){el.addEventListener('click',function(){step(+el.dataset.step);});});
+  function togglePlay(){ if(lv.paused){var p=lv.play(); if(p&&p.catch)p.catch(function(){});} else lv.pause(); }
+  document.getElementById('lbTap').addEventListener('click',togglePlay);
+  lbPlay.addEventListener('click',togglePlay);
+  lbMute.addEventListener('click',function(){lv.muted=!lv.muted; lbMute.dataset.on=String(lv.muted); syncLbLabels();});
+  lv.addEventListener('play',function(){lbPlay.dataset.on='true';});
+  lv.addEventListener('pause',function(){lbPlay.dataset.on='false';});
+  lv.addEventListener('ended',function(){lbPlay.dataset.on='false';});
+  function paint(){
+    var d=lv.duration||0, c=lv.currentTime||0, pct=d?c/d*100:0;
+    seek.querySelector('i').style.width=pct+'%'; seek.querySelector('b').style.left=pct+'%';
+    seek.setAttribute('aria-valuenow',Math.round(pct)); timeEl.textContent=fmt(c)+' / '+fmt(d);
+  }
+  lv.addEventListener('timeupdate',paint); lv.addEventListener('loadedmetadata',paint);
+  function seekTo(clientX){var r=seek.getBoundingClientRect(); var x=Math.min(1,Math.max(0,(clientX-r.left)/r.width)); if(lv.duration) lv.currentTime=x*lv.duration; paint();}
+  var dragging=false;
+  seek.addEventListener('pointerdown',function(e){dragging=true; seek.setPointerCapture(e.pointerId); seekTo(e.clientX);});
+  seek.addEventListener('pointermove',function(e){if(dragging)seekTo(e.clientX);});
+  seek.addEventListener('pointerup',function(){dragging=false;});
+  seek.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){lv.currentTime=Math.min(lv.duration||0,lv.currentTime+1);e.preventDefault();e.stopPropagation();} if(e.key==='ArrowLeft'){lv.currentTime=Math.max(0,lv.currentTime-1);e.preventDefault();e.stopPropagation();} });
+  document.addEventListener('keydown',function(e){
+    if(!lbOpen)return;
+    if(e.key==='Escape'){e.preventDefault(); closeLb();}
+    else if(e.key==='ArrowRight'&&lb.dataset.mode==='v916'){step(1);}
+    else if(e.key==='ArrowLeft'&&lb.dataset.mode==='v916'){step(-1);}
+    else if((e.key===' '||e.key==='k')&&lb.dataset.mode!=='img'&&!/BUTTON/.test(document.activeElement.tagName)){e.preventDefault(); togglePlay();}
+    else if(e.key==='Tab'){ // focus trap
+      var f=[].slice.call(lb.querySelectorAll('button:not([tabindex="-1"]),[role="slider"]')).filter(function(x){return x.getClientRects().length>0;});
+      if(!f.length)return; var first=f[0], last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault(); last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault(); first.focus();}
+    }
+  });
+
+  /* ---------- FocusLab tabs ---------- */
+  var tabs=[].slice.call(document.querySelectorAll('.tabs [role="tab"]')), flIndex=0;
+  function updateFlCap(){document.getElementById('flCap').textContent=T[L].caps[flIndex];}
+  function selectTab(i,focus){
+    flIndex=i;
+    tabs.forEach(function(tb,j){
+      var on=j===i; tb.setAttribute('aria-selected',String(on)); tb.tabIndex=on?0:-1;
+      document.getElementById(tb.getAttribute('aria-controls')).classList.toggle('on',on);
+    });
+    if(focus)tabs[i].focus(); updateFlCap();
+  }
+  tabs.forEach(function(tb,i){
+    tb.addEventListener('click',function(){selectTab(i);});
+    tb.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){e.preventDefault();selectTab((i+1)%tabs.length,true);}
+      if(e.key==='ArrowLeft'){e.preventDefault();selectTab((i-1+tabs.length)%tabs.length,true);}
+    });
+  });
+  document.querySelectorAll('.panel [data-zoom]').forEach(function(b){
+    b.addEventListener('click',function(){ lbCtx='img'; lbCard=null; li.src=b.dataset.zoom; li.alt=b.parentNode.querySelector('img').alt; showLb('img'); });
+  });
+  document.getElementById('tutorialBtn').addEventListener('click',function(){
+    lbCtx='tutorial'; lbCard=null; showLb('v169'); loadVideo('media/focuslab/tutorial.mp4','media/focuslab/tutorial.jpg');
+  });
+
+  /* ---------- Corto preview ---------- */
+  var cp=document.getElementById('cortoPreview');
+  if(cp.dataset.src){
+    var scr=cp.querySelector('.phone-screen'), demo=document.getElementById('cortoDemo');
+    var cv=document.createElement('video'); cv.muted=true; cv.loop=true; cv.playsInline=true; cv.autoplay=true; cv.preload='metadata'; cv.src=cp.dataset.src; if(cp.dataset.poster)cv.poster=cp.dataset.poster;
+    demo.replaceWith(cv);
+  } else if(!reduce){
+    var demoEl=document.getElementById('cortoDemo'), w=0, tick=0;
+    setInterval(function(){
+      var caps=demoEl.querySelectorAll('.cap[lang="'+L+'"] span');
+      demoEl.querySelectorAll('.cap span').forEach(function(s){s.classList.remove('on');});
+      if(caps.length){caps[w%caps.length].classList.add('on'); w++;}
+      tick++; if(tick%12===0) demoEl.classList.toggle('split');
+    },420);
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls=document.querySelectorAll('.reveal, .timeline');
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    revealEls.forEach(function(el){io.observe(el);});
+  } else revealEls.forEach(function(el){el.classList.add('in');});
+
+  /* ---------- Init language ---------- */
+  var saved=null; try{saved=localStorage.getItem('lang');}catch(e){}
+  var q=new URLSearchParams(location.search).get('lang');
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set);});});
+  setLang(q==='en'||q==='es'?q:(saved||((navigator.language||'es').toLowerCase().indexOf('es')===0?'es':'en')));
+})();
 </script>
 </body>
 </html>
