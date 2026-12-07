@@ -9,7 +9,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jesús David Castillo — AI UGC ads, short-form clips & automation">
 <meta property="og:description" content="AI UGC ads for e-commerce, automatic vertical clips and n8n automation. Remote, GMT-5.">
-<meta property="og:image" content="https://castillomartinezjesusdavid0-boop.github.io/media/ugc/ipl_v1.jpg">
+<meta property="og:url" content="https://castillomartinezjesusdavid0-boop.github.io/">
+<meta property="og:image" content="https://castillomartinezjesusdavid0-boop.github.io/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jesús David Castillo: AI UGC ads, short-form clips and n8n automation">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://castillomartinezjesusdavid0-boop.github.io/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2309090B'/><rect x='3' y='3' width='94' height='94' rx='21' fill='none' stroke='%23ffffff' stroke-opacity='.18' stroke-width='3'/><text x='50' y='64' font-size='42' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23FAFAFA'>JC</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +25,7 @@
 :root{
   --bg:#09090B; --s1:#111114; --s2:#16161A; --s3:#1C1C21;
   --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14); --line3:rgba(255,255,255,.22);
-  --text:#FAFAFA; --muted:#A1A1AA; --dim:#71717A;
+  --text:#FAFAFA; --muted:#A1A1AA; --dim:#84848D;
   --accent:#34D399; --accent-soft:rgba(52,211,153,.12);
   --display:"Plus Jakarta Sans",Inter,system-ui,sans-serif;
   --body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -48,8 +54,9 @@ html[data-lang="en"] [lang="es"]{display:none!important}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 15px/1 var(--display);letter-spacing:-.01em;white-space:nowrap}
 .brand-mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line2);font:700 12px/1 var(--display);letter-spacing:.02em}
 .nav-links{display:flex;gap:4px;margin-left:auto}
-.nav-links a{font-size:14px;color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
 .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-links a[aria-current="true"]{color:var(--text);background:rgba(255,255,255,.06)}
 .status{display:inline-flex;align-items:center;gap:8px;font:500 12.5px/1 var(--mono);color:var(--muted);padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);white-space:nowrap}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(52,211,153,.5);animation:pulse 2.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.45)}70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
@@ -57,7 +64,7 @@ html[data-lang="en"] [lang="es"]{display:none!important}
 .lang button{border:0;background:none;color:var(--dim);font:600 12px/1 var(--mono);padding:7px 10px;border-radius:999px;cursor:pointer;transition:color .2s,background .2s}
 .lang button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 .lang button:not([aria-pressed="true"]):hover{color:var(--text)}
-@media (max-width:1020px){.nav-links{display:none}.status{margin-left:auto}}
+@media (max-width:1120px){.nav-links{display:none}.status{margin-left:auto}}
 @media (max-width:520px){.brand-name{display:none}.status{font-size:11.5px;padding:7px 10px}.nav .wrap{gap:10px}}
 @media (max-width:400px){.st-x{display:none}}
 @media (max-width:520px){.wrap{padding:0 18px}.hero .cta-row .btn,.close-card .cta-row .btn{flex:1 1 100%}}
@@ -133,6 +140,7 @@ h3{font:600 18px/1.3 var(--display);letter-spacing:-.015em;margin:0 0 8px}
 .sub{color:var(--muted);font-size:17px;line-height:1.6;max-width:640px;margin:0}
 .sec-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:end;margin-bottom:48px}
 @media (max-width:960px){.sec-head{grid-template-columns:1fr;gap:28px}}
+@media (max-width:600px){.section{padding:84px 0}.hero{padding-bottom:44px}.block{margin-top:64px}.closing{padding:84px 0 48px}.sec-head{margin-bottom:36px}}
 
 .metrics{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--s1)}
 .metric{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -179,22 +187,21 @@ h3{font:600 18px/1.3 var(--display);letter-spacing:-.015em;margin:0 0 8px}
 /* ---------- TIMELINE ---------- */
 .block{margin-top:80px}
 .block-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-.block-head p{margin:0;color:var(--muted);max-width:520px}
+.block-head > p{margin:0;color:var(--muted);max-width:520px}
 .timeline{position:relative}
-.tl-track{display:grid;grid-template-columns:2fr 3fr 4fr 3fr 3fr;gap:6px}
+.tl-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .tl-seg{position:relative;padding:18px 18px 20px;border-radius:14px;background:var(--s1);border:1px solid var(--line);transition:border-color .3s,background .3s}
 .tl-seg:hover{border-color:var(--line2);background:var(--s2)}
-.tl-seg .t{font:500 12px/1 var(--mono);color:var(--dim)}
-.tl-seg h4{font:600 16px/1.2 var(--display);letter-spacing:-.01em;margin:12px 0 6px}
+.tl-time{display:flex;align-items:center;gap:12px}
+.tl-seg .t{flex:none;font:500 12px/1 var(--mono);color:var(--dim)}
+.tl-mini{position:relative;flex:1;height:3px;border-radius:3px;background:var(--s3);overflow:hidden}
+.tl-mini i{position:absolute;top:0;bottom:0;left:calc(var(--a) / 15 * 100%);width:calc((var(--b) - var(--a)) / 15 * 100%);border-radius:3px;background:rgba(255,255,255,.7);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.timeline.in .tl-mini i{transform:none}
+.tl-seg:nth-child(2) .tl-mini i{transition-delay:.12s}.tl-seg:nth-child(3) .tl-mini i{transition-delay:.24s}.tl-seg:nth-child(4) .tl-mini i{transition-delay:.36s}.tl-seg:nth-child(5) .tl-mini i{transition-delay:.48s}
+.tl-seg h3{font:600 16px/1.2 var(--display);letter-spacing:-.01em;margin:14px 0 6px}
 .tl-seg p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
-.tl-bar{position:relative;height:4px;border-radius:4px;background:var(--s3);margin:0 0 14px;overflow:hidden}
-.tl-bar i{position:absolute;inset:0 auto 0 0;width:100%;background:linear-gradient(90deg,rgba(255,255,255,.85),rgba(255,255,255,.35));transform-origin:left;transform:scaleX(0);transition:transform 1.6s var(--ease)}
-.timeline.in .tl-bar i{transform:scaleX(1)}
-.tl-scale{display:flex;justify-content:space-between;margin-bottom:10px;font:500 11.5px/1 var(--mono);color:var(--dim)}
-.tl-seg:first-child{border-color:rgba(52,211,153,.32)}
-.tl-seg:first-child .t{color:var(--accent)}
-@media (max-width:860px){.tl-track{grid-template-columns:1fr 1fr}.tl-seg:first-child{grid-column:1/-1}.tl-scale,.tl-bar{display:none}}
-@media (max-width:480px){.tl-track{grid-template-columns:1fr}}
+@media (max-width:1020px){.tl-track{grid-template-columns:repeat(6,minmax(0,1fr))}.tl-seg{grid-column:span 2}.tl-seg:nth-child(n+4){grid-column:span 3}}
+@media (max-width:600px){.tl-track{grid-template-columns:1fr}.tl-seg,.tl-seg:nth-child(n+4){grid-column:auto}}
 
 .process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
 .proc{padding:26px 24px 8px 0;margin-right:24px}
@@ -268,7 +275,7 @@ h3{font:600 18px/1.3 var(--display);letter-spacing:-.015em;margin:0 0 8px}
 .port.l{left:-6px}.port.r{right:-6px}
 .node:first-child .port.l,.node:last-child .port.r{display:none}
 .canvas-legend{position:absolute;top:14px;right:18px;font:500 11px/1 var(--mono);color:var(--dim)}
-@media (max-width:960px){.nodes{grid-template-columns:1fr 1fr;gap:28px}.node::after,.node .flowdot{display:none!important}.port{display:none}}
+@media (max-width:1100px){.nodes{grid-template-columns:1fr 1fr;gap:28px}.node::after,.node .flowdot{display:none!important}.port{display:none}}
 @media (max-width:560px){.nodes{grid-template-columns:1fr}.canvas{padding:40px 18px 22px}}
 
 .n8n-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start}
@@ -280,7 +287,8 @@ h3{font:600 18px/1.3 var(--display);letter-spacing:-.015em;margin:0 0 8px}
 .term-title{display:flex;align-items:center;gap:8px;font:500 12.5px/1 var(--mono);color:var(--muted);min-width:0}
 .term-title .m{color:#7cc4ff;font-weight:500;padding:4px 7px;border-radius:6px;background:rgba(124,196,255,.1)}
 .term-title .p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.term-bar .badge{margin-left:auto}
+.term-bar .badge{margin-left:auto;flex:none;white-space:nowrap}
+@media (max-width:420px){.term-bar .lights{display:none}}
 .term pre{margin:0;padding:20px 22px 22px;overflow:auto;font:400 13px/1.7 var(--mono);color:#d4d4d8;tab-size:2}
 .c-k{color:#9cdcfe}.c-s{color:#a5e6c8}.c-n{color:#f5c97a}.c-p{color:#71717a}.c-c{color:#6b6b75;font-style:italic}.c-h{color:#c4b5fd}
 .arch{padding:28px;border-radius:18px;background:var(--s1);border:1px solid var(--line)}
@@ -319,6 +327,9 @@ h3{font:600 18px/1.3 var(--display);letter-spacing:-.015em;margin:0 0 8px}
 .panel .playbig svg{width:24px;height:24px;margin-left:4px}
 .panel button.zoom:hover + .playbig{transform:translate(-50%,-50%) scale(1.06)}
 .panel .dur{position:absolute;right:16px;bottom:14px;pointer-events:none}
+.panel .zoom-hint{position:absolute;right:16px;bottom:14px;display:inline-flex;align-items:center;gap:6px;pointer-events:none;transition:background .2s,border-color .2s}
+.panel .zoom-hint svg{width:12px;height:12px}
+.panel button.zoom:hover ~ .zoom-hint{background:rgba(30,30,36,.8);border-color:rgba(255,255,255,.3)}
 .fl-cap{text-align:center;margin:16px auto 0;color:var(--muted);font-size:14.5px;max-width:640px;min-height:1.6em}
 .url{white-space:nowrap}
 @media (max-width:600px){.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:16px}.tabs button{border-radius:12px;padding:11px 8px;font-size:13px}.bar-spacer{display:none}.browser-bar{grid-template-columns:auto 1fr}.url{font-size:11px;padding:7px 10px}}
@@ -347,7 +358,8 @@ h3{font:600 18px/1.3 var(--display);letter-spacing:-.015em;margin:0 0 8px}
 .close-card .sub{margin:0 auto 34px;max-width:620px}
 .close-card .eyebrow::after{display:none}
 .close-card .cta-row{justify-content:center}
-.email-line{margin-top:18px;font:500 13.5px/1.4 var(--mono);color:var(--dim);word-break:break-all}
+.email-line{margin-top:18px;font:500 13.5px/1.4 var(--mono);color:var(--dim);overflow-wrap:anywhere}
+@media (max-width:520px){.email-line{font-size:12.5px}}
 footer{padding:28px 0 44px;color:var(--dim);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--muted);text-decoration:none}
@@ -399,7 +411,7 @@ footer a:hover{color:var(--text)}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
   .dot,.flowdot{animation:none!important}
-  .tl-bar i{transform:none;transition:none}
+  .tl-mini i{transform:none;transition:none}
 }
 </style>
 </head>
@@ -611,14 +623,12 @@ footer a:hover{color:var(--text)}
         <p><span lang="es">Cada anuncio sigue problema → agitación → solución, con el producto en cámara antes del cierre.</span><span lang="en">Every ad follows problem → agitate → solve, with the product on camera before the close.</span></p>
       </div>
       <div class="timeline reveal" id="timeline">
-        <div class="tl-scale" aria-hidden="true"><span>0 s</span><span>5 s</span><span>10 s</span><span>15 s</span></div>
-        <div class="tl-bar" aria-hidden="true"><i></i></div>
         <div class="tl-track">
-          <div class="tl-seg"><span class="t">0–2 s</span><h4>Hook</h4><p><span lang="es">Detiene el scroll con el problema en primer plano.</span><span lang="en">Stops the scroll with the problem up front.</span></p></div>
-          <div class="tl-seg"><span class="t">2–5 s</span><h4><span lang="es">Agitación</span><span lang="en">Agitate</span></h4><p><span lang="es">Hace sentir el dolor cotidiano.</span><span lang="en">Makes the everyday pain felt.</span></p></div>
-          <div class="tl-seg"><span class="t">5–9 s</span><h4><span lang="es">Solución</span><span lang="en">Solve</span></h4><p><span lang="es">El producto en uso real, en cámara y en contexto.</span><span lang="en">The product in real use, on camera and in context.</span></p></div>
-          <div class="tl-seg"><span class="t">9–12 s</span><h4><span lang="es">Resultado</span><span lang="en">Result</span></h4><p><span lang="es">Antes y después, con un beneficio concreto.</span><span lang="en">Before and after, with one concrete benefit.</span></p></div>
-          <div class="tl-seg"><span class="t">12–15 s</span><h4>CTA</h4><p><span lang="es">Oferta y llamado claro a comprar.</span><span lang="en">Offer and a clear call to buy.</span></p></div>
+          <div class="tl-seg" style="--a:0;--b:2"><div class="tl-time"><span class="t">0–2 s</span><span class="tl-mini" aria-hidden="true"><i></i></span></div><h3>Hook</h3><p><span lang="es">Detiene el scroll con el problema en primer plano.</span><span lang="en">Stops the scroll with the problem up front.</span></p></div>
+          <div class="tl-seg" style="--a:2;--b:5"><div class="tl-time"><span class="t">2–5 s</span><span class="tl-mini" aria-hidden="true"><i></i></span></div><h3><span lang="es">Agitación</span><span lang="en">Agitate</span></h3><p><span lang="es">Hace sentir el dolor cotidiano.</span><span lang="en">Makes the everyday pain felt.</span></p></div>
+          <div class="tl-seg" style="--a:5;--b:9"><div class="tl-time"><span class="t">5–9 s</span><span class="tl-mini" aria-hidden="true"><i></i></span></div><h3><span lang="es">Solución</span><span lang="en">Solve</span></h3><p><span lang="es">El producto en uso real, en cámara y en contexto.</span><span lang="en">The product in real use, on camera and in context.</span></p></div>
+          <div class="tl-seg" style="--a:9;--b:12"><div class="tl-time"><span class="t">9–12 s</span><span class="tl-mini" aria-hidden="true"><i></i></span></div><h3><span lang="es">Resultado</span><span lang="en">Result</span></h3><p><span lang="es">Antes y después, con un beneficio concreto.</span><span lang="en">Before and after, with one concrete benefit.</span></p></div>
+          <div class="tl-seg" style="--a:12;--b:15"><div class="tl-time"><span class="t">12–15 s</span><span class="tl-mini" aria-hidden="true"><i></i></span></div><h3>CTA</h3><p><span lang="es">Oferta y llamado claro a comprar.</span><span lang="en">Offer and a clear call to buy.</span></p></div>
         </div>
       </div>
     </div>
@@ -872,14 +882,17 @@ footer a:hover{color:var(--text)}
           <div class="panel on" id="p-dash" role="tabpanel" aria-labelledby="t-dash">
             <img src="media/focuslab/dashboard.jpg" width="1440" height="900" loading="lazy" data-alt-es="FocusLab: inicio con batería mental, racha, nivel y meta del día" data-alt-en="FocusLab: home with mental battery, streak, level and daily goal" alt="FocusLab: inicio con batería mental, racha, nivel y meta del día">
             <button class="zoom" type="button" data-zoom="media/focuslab/dashboard.jpg" data-aria-es="Ampliar captura" data-aria-en="Enlarge screenshot" aria-label="Ampliar captura"></button>
+            <span class="pill zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2M11 8.5v5M8.5 11h5"/></svg><span lang="es">Ampliar</span><span lang="en">Enlarge</span></span>
           </div>
           <div class="panel" id="p-plan" role="tabpanel" aria-labelledby="t-plan">
             <img src="media/focuslab/plan.jpg" width="1440" height="900" loading="lazy" data-alt-es="FocusLab: plan de 2 semanas con los 12 días y las tarjetas del día" data-alt-en="FocusLab: 2-week plan with the 12 days and today's cards" alt="FocusLab: plan de 2 semanas con los 12 días y las tarjetas del día">
             <button class="zoom" type="button" data-zoom="media/focuslab/plan.jpg" data-aria-es="Ampliar captura" data-aria-en="Enlarge screenshot" aria-label="Ampliar captura"></button>
+            <span class="pill zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2M11 8.5v5M8.5 11h5"/></svg><span lang="es">Ampliar</span><span lang="en">Enlarge</span></span>
           </div>
           <div class="panel" id="p-coach" role="tabpanel" aria-labelledby="t-coach">
             <img src="media/focuslab/coach.jpg" width="1440" height="900" loading="lazy" data-alt-es="FocusLab: lección con el Coach que explica en voz alta" data-alt-en="FocusLab: lesson with the Coach explaining out loud" alt="FocusLab: lección con el Coach que explica en voz alta">
             <button class="zoom" type="button" data-zoom="media/focuslab/coach.jpg" data-aria-es="Ampliar captura" data-aria-en="Enlarge screenshot" aria-label="Ampliar captura"></button>
+            <span class="pill zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2M11 8.5v5M8.5 11h5"/></svg><span lang="es">Ampliar</span><span lang="en">Enlarge</span></span>
           </div>
           <div class="panel" id="p-video" role="tabpanel" aria-labelledby="t-video">
             <img src="media/focuslab/tutorial.jpg" width="1280" height="720" loading="lazy" alt="">
@@ -934,14 +947,14 @@ footer a:hover{color:var(--text)}
       <div class="cta-row">
         <button class="btn btn-primary btn-lg copy-email" type="button" data-label="long">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-          <span class="lbl"><span lang="es">Copiar email</span><span lang="en">Copy email</span></span>
+          <span class="lbl"><span lang="es">Copiar correo</span><span lang="en">Copy email</span></span>
         </button>
         <a class="btn btn-lg" href="mailto:castillomartinezjesusdavid0@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span lang="es">Escribir ahora</span><span lang="en">Write now</span></a>
         <a class="btn btn-lg" href="cv/CV_Jesus_Castillo_ES.pdf" lang="es" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar CV (PDF)</a>
         <a class="btn btn-lg" href="cv/CV_Jesus_Castillo_EN.pdf" lang="en" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download CV (PDF)</a>
         <a class="btn btn-lg" href="https://www.linkedin.com/in/jes%C3%BAs-david-castillo-mart%C3%ADnez-400aab3b0/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
       </div>
-      <p class="email-line">castillomartinezjesusdavid0@gmail.com</p>
+      <p class="email-line">castillomartinezjesusdavid0<wbr>@gmail.com</p>
     </div>
   </div>
 </section>
@@ -1234,6 +1247,16 @@ footer a:hover{color:var(--text)}
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){es.forEach(function(e){ cortoVisible=e.isIntersecting; if(cortoVisible) playCorto(); else cvid.pause(); });},{threshold:.25}).observe(cvid);
   } else { cortoVisible=true; playCorto(); }
+
+  /* ---------- Active nav link ---------- */
+  var navLinks=[].slice.call(document.querySelectorAll('.nav-links a'));
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      navLinks.forEach(function(a){ if(a.getAttribute('href')==='#'+e.target.id) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    });},{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main > section').forEach(function(s){spy.observe(s);});
+  }
 
   /* ---------- Reveal on scroll ---------- */
   var revealEls=document.querySelectorAll('.reveal, .timeline');
