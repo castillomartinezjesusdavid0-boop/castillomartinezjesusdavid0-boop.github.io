@@ -225,27 +225,10 @@ h3{font:600 18px/1.3 var(--display);letter-spacing:-.015em;margin:0 0 8px}
 @media (max-width:960px){.corto-grid{grid-template-columns:1fr;gap:40px}}
 .preview{position:relative;justify-self:center;width:min(290px,78vw)}
 .preview .phone{width:100%}
-.demo{position:absolute;inset:0;overflow:hidden;background:#0b0b0e}
-.demo .sceneA,.demo .sceneB{position:absolute;inset:0;transition:opacity .8s var(--ease)}
-.demo .sceneA{background:radial-gradient(120px 150px at 50% 40%,#3a3a44,transparent 70%),radial-gradient(260px 200px at 50% 100%,#1d1d24,transparent 70%),linear-gradient(180deg,#141419,#0b0b0e)}
-.demo .sceneB{opacity:0;background:radial-gradient(110px 140px at 50% 26%,#3d3a36,transparent 70%),radial-gradient(110px 140px at 50% 74%,#33343c,transparent 70%),linear-gradient(180deg,#121216,#0d0d10)}
-.demo .sceneB::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.18)}
-.demo.split .sceneA{opacity:0}.demo.split .sceneB{opacity:1}.demo .track{transition:opacity .5s}.demo.split .track{opacity:0}
-.demo .silh{position:absolute;left:50%;transform:translateX(-50%);border-radius:50% 50% 44% 44%;background:linear-gradient(180deg,#4a4a55,#2a2a31)}
-.demo .silh.a{top:30%;width:84px;height:100px}
-.demo .shoulders{position:absolute;left:50%;transform:translateX(-50%);top:calc(30% + 92px);width:190px;height:140px;border-radius:90px 90px 0 0;background:linear-gradient(180deg,#34343c,#1c1c22)}
-.demo .track{position:absolute;left:50%;top:27%;width:118px;height:136px;transform:translateX(-50%);border:1.5px solid var(--accent);border-radius:16px;box-shadow:0 0 0 4px rgba(52,211,153,.08);animation:trk 5s var(--ease) infinite}
-@keyframes trk{0%,100%{transform:translate(-50%,0)}35%{transform:translate(-46%,4px)}70%{transform:translate(-53%,-3px)}}
-.demo .track::before{content:"FACE 0.98";position:absolute;top:-20px;left:-1px;font:500 9.5px/1 var(--mono);color:var(--accent);letter-spacing:.04em}
-.demo .cap{position:absolute;left:14px;right:14px;top:62%;text-align:center;font:800 22px/1.15 var(--display);letter-spacing:-.01em;text-transform:uppercase}
-.demo .cap span{display:inline-block;margin:0 3px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);transition:color .15s,transform .15s}
-.demo .cap span.on{color:#FFE14D;transform:scale(1.08)}
-.demo .hud{position:absolute;top:56px;left:16px;right:16px;display:flex;justify-content:space-between;font:500 10px/1 var(--mono);color:rgba(255,255,255,.6)}
-.demo .rec{display:inline-flex;align-items:center;gap:6px}
-.demo .rec i{width:6px;height:6px;border-radius:50%;background:#ff5f57}
-.demo .soon{position:absolute;left:14px;right:14px;bottom:18px;text-align:center;font:500 10.5px/1.4 var(--mono);color:rgba(255,255,255,.55)}
 .preview video{width:100%;height:100%;object-fit:cover}
-.preview-label{display:flex;justify-content:center;margin-top:16px}
+.preview .phone-shade{height:24%}
+.preview .picker{width:max-content;max-width:100%;margin:18px auto 0}
+.preview-credit{margin:12px auto 0;max-width:300px;text-align:center;font:500 11.5px/1.55 var(--mono);color:var(--dim)}
 
 .info-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .info-list li{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -406,7 +389,7 @@ footer a:hover{color:var(--text)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
-  .dot,.demo .track,.flowdot{animation:none!important}
+  .dot,.flowdot{animation:none!important}
   .tl-bar i{transform:none;transition:none}
 }
 </style>
@@ -489,7 +472,7 @@ footer a:hover{color:var(--text)}
       <div class="float-chip chip-b" aria-hidden="true">
         <span><b lang="es">Creadora virtual</b><b lang="en">Virtual creator</b><span class="mono" lang="es">misma en las 10 piezas</span><span class="mono" lang="en">same across all 10 ads</span></span>
       </div>
-      <div class="picker" role="group" data-aria-es="Elegir anuncio destacado" data-aria-en="Choose featured ad" aria-label="Elegir anuncio destacado">
+      <div class="picker" id="heroPicker" role="group" data-aria-es="Elegir anuncio destacado" data-aria-en="Choose featured ad" aria-label="Elegir anuncio destacado">
         <button type="button" aria-pressed="true" data-src="media/ugc/ipl_v1.mp4" data-poster="media/ugc/ipl_v1.jpg" data-es="Depiladora IPL" data-en="IPL hair remover"><img src="media/ugc/ipl_v1.jpg" alt=""><span lang="es">IPL</span><span lang="en">IPL</span></button>
         <button type="button" aria-pressed="false" data-src="media/ugc/masajeador_v1.mp4" data-poster="media/ugc/masajeador_v1.jpg" data-es="Masajeador cervical" data-en="Neck massager"><img src="media/ugc/masajeador_v1.jpg" alt=""><span lang="es">Masajeador</span><span lang="en">Massager</span></button>
         <button type="button" aria-pressed="false" data-src="media/ugc/moldeador_v1.mp4" data-poster="media/ugc/moldeador_v1.jpg" data-es="Moldeador de cabello" data-en="Auto hair curler"><img src="media/ugc/moldeador_v1.jpg" alt=""><span lang="es">Moldeador</span><span lang="en">Curler</span></button>
@@ -697,22 +680,27 @@ footer a:hover{color:var(--text)}
     </ol>
 
     <div class="corto-grid">
-      <!-- Preview: set data-src to a clip with permission to show it -->
-      <div class="preview reveal" id="cortoPreview" data-src="" data-poster="">
+      <div class="preview reveal" id="cortoPreview">
         <div class="phone">
           <div class="phone-screen">
-            <div class="demo" id="cortoDemo" aria-hidden="true">
-              <div class="sceneA"><div class="silh a"></div><div class="shoulders"></div></div>
-              <div class="sceneB"></div>
-              <div class="track"></div>
-              <div class="hud"><span class="rec"><i></i>AUTO-REFRAME</span><span>9:16</span></div>
-              <div class="cap" lang="es"><span>Esto</span><span>lo</span><span>cambió</span><span>todo</span></div>
-              <div class="cap" lang="en"><span>This</span><span>changed</span><span>everything</span></div>
-              <div class="soon"><span lang="es">Vista previa ilustrativa · clip de muestra en preparación</span><span lang="en">Illustrative preview · sample clip in progress</span></div>
-            </div>
+            <video id="cortoVideo" muted loop playsinline preload="metadata" poster="media/corto/nasa_dormir.jpg" src="media/corto/nasa_dormir.mp4" data-aria-es="Clip de muestra generado con Corto" data-aria-en="Sample clip generated with Corto" aria-label="Clip de muestra generado con Corto"></video>
+            <div class="phone-shade"></div>
             <div class="phone-island" aria-hidden="true"></div>
+            <div class="phone-meta">
+              <strong id="cortoTitle">Así se duerme en el espacio</strong>
+              <span id="cortoMeta">Corto · 0:34 · 9:16</span>
+            </div>
+            <button class="sound" id="cortoSound" type="button" aria-pressed="false" aria-label="Activar sonido">
+              <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+              <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+            </button>
           </div>
         </div>
+        <div class="picker" id="cortoPicker" role="group" data-aria-es="Elegir clip de muestra" data-aria-en="Choose sample clip" aria-label="Elegir clip de muestra">
+          <button type="button" aria-pressed="true" data-src="media/corto/nasa_dormir.mp4" data-poster="media/corto/nasa_dormir.jpg" data-es="Así se duerme en el espacio" data-en="How you sleep in space" data-dur="0:34"><img src="media/corto/nasa_dormir.jpg" alt=""><span lang="es">Dormir</span><span lang="en">Sleep</span></button>
+          <button type="button" aria-pressed="false" data-src="media/corto/nasa_familia.mp4" data-poster="media/corto/nasa_familia.jpg" data-es="Una familia a 400 km de la Tierra" data-en="A family 400 km above Earth" data-dur="0:37"><img src="media/corto/nasa_familia.jpg" alt=""><span lang="es">Familia</span><span lang="en">Family</span></button>
+        </div>
+        <p class="preview-credit"><span lang="es">Generado automáticamente con Corto. Fuente: NASA, entrevista en español con el astronauta Frank Rubio.</span><span lang="en">Generated automatically with Corto. Source: NASA, Spanish-language interview with astronaut Frank Rubio.</span></p>
       </div>
 
       <div class="reveal d1">
@@ -732,7 +720,7 @@ footer a:hover{color:var(--text)}
 
     <p class="footnote reveal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
-      <span><span lang="es">Solo se procesa contenido de creadores que lo autorizan, y cada clip pasa por revisión antes de publicarse.</span><span lang="en">Only content from creators who allow it is processed, and every clip is reviewed before it is published.</span></span>
+      <span><span lang="es">Solo se procesa contenido de creadores que lo autorizan, y cada clip pasa por revisión antes de publicarse. Los clips de muestra usan material público de NASA con fines demostrativos; NASA no patrocina ni respalda este trabajo.</span><span lang="en">Only content from creators who allow it is processed, and every clip is reviewed before it is published. The sample clips use public NASA footage for demonstration purposes; NASA does not sponsor or endorse this work.</span></span>
     </p>
   </div>
 </section>
@@ -997,7 +985,7 @@ footer a:hover{color:var(--text)}
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l));});
     document.querySelectorAll('[data-aria-'+l+']').forEach(function(el){el.setAttribute('aria-label',el.getAttribute('data-aria-'+l));});
     document.querySelectorAll('[data-alt-'+l+']').forEach(function(el){el.setAttribute('alt',el.getAttribute('data-alt-'+l));});
-    syncHeroTitle(); updateCount(); updateFlCap(); syncSoundLabel(); syncLbLabels();
+    syncHeroTitle(); syncCortoTitle(); updateCount(); updateFlCap(); syncSoundLabel(); syncLbLabels();
     if(lbOpen) fillLbInfo();
     try{localStorage.setItem('lang',l);}catch(e){}
   }
@@ -1026,17 +1014,18 @@ footer a:hover{color:var(--text)}
 
   /* ---------- Hero player ---------- */
   var hv=document.getElementById('heroVideo'), hs=document.getElementById('heroSound'), heroTitle=document.getElementById('heroTitle');
+  var cvid=document.getElementById('cortoVideo'), csnd=document.getElementById('cortoSound'), cTitle=document.getElementById('cortoTitle'), cMeta=document.getElementById('cortoMeta');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var heroWanted=!reduce;
   function playHero(){ if(heroWanted&&!lbOpen){var p=hv.play(); if(p&&p.catch)p.catch(function(){});} }
-  function syncSoundLabel(){hs.setAttribute('aria-label',hs.getAttribute('aria-pressed')==='true'?t('soundOn'):t('soundOff'));}
+  function syncSoundLabel(){[hs,csnd].forEach(function(b){b.setAttribute('aria-label',b.getAttribute('aria-pressed')==='true'?t('soundOn'):t('soundOff'));});}
   hs.addEventListener('click',function(){
     var on=hs.getAttribute('aria-pressed')!=='true';
     hv.muted=!on; hs.setAttribute('aria-pressed',String(on)); syncSoundLabel();
     if(on){heroWanted=true; playHero();}
   });
-  var picks=document.querySelectorAll('.picker button');
-  function syncHeroTitle(){var cur=document.querySelector('.picker button[aria-pressed="true"]'); if(cur) heroTitle.textContent=cur.dataset[L];}
+  var picks=document.querySelectorAll('#heroPicker button');
+  function syncHeroTitle(){var cur=document.querySelector('#heroPicker button[aria-pressed="true"]'); if(cur) heroTitle.textContent=cur.dataset[L];}
   picks.forEach(function(b){
     b.addEventListener('click',function(){
       if(b.getAttribute('aria-pressed')==='true')return;
@@ -1134,7 +1123,7 @@ footer a:hover{color:var(--text)}
     lv.pause(); lv.removeAttribute('src'); lv.load();
     lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); lbOpen=false; document.body.style.overflow='';
     if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true});
-    playHero();
+    playHero(); playCorto();
   }
   lb.querySelectorAll('[data-close]').forEach(function(el){el.addEventListener('click',closeLb);});
   lb.querySelectorAll('[data-step]').forEach(function(el){el.addEventListener('click',function(){step(+el.dataset.step);});});
@@ -1196,21 +1185,26 @@ footer a:hover{color:var(--text)}
     lbCtx='tutorial'; lbCard=null; showLb('v169'); loadVideo('media/focuslab/tutorial.mp4','media/focuslab/tutorial.jpg');
   });
 
-  /* ---------- Corto preview ---------- */
-  var cp=document.getElementById('cortoPreview');
-  if(cp.dataset.src){
-    var scr=cp.querySelector('.phone-screen'), demo=document.getElementById('cortoDemo');
-    var cv=document.createElement('video'); cv.muted=true; cv.loop=true; cv.playsInline=true; cv.autoplay=true; cv.preload='metadata'; cv.src=cp.dataset.src; if(cp.dataset.poster)cv.poster=cp.dataset.poster;
-    demo.replaceWith(cv);
-  } else if(!reduce){
-    var demoEl=document.getElementById('cortoDemo'), w=0, tick=0;
-    setInterval(function(){
-      var caps=demoEl.querySelectorAll('.cap[lang="'+L+'"] span');
-      demoEl.querySelectorAll('.cap span').forEach(function(s){s.classList.remove('on');});
-      if(caps.length){caps[w%caps.length].classList.add('on'); w++;}
-      tick++; if(tick%12===0) demoEl.classList.toggle('split');
-    },420);
-  }
+  /* ---------- Corto sample clips ---------- */
+  var cortoWanted=!reduce, cortoVisible=false;
+  var cPicks=document.querySelectorAll('#cortoPicker button');
+  function playCorto(){ if(cortoWanted&&cortoVisible&&!lbOpen){var p=cvid.play(); if(p&&p.catch)p.catch(function(){});} }
+  function syncCortoTitle(){var cur=document.querySelector('#cortoPicker button[aria-pressed="true"]'); if(cur){cTitle.textContent=cur.dataset[L]; cMeta.textContent='Corto · '+cur.dataset.dur+' · 9:16';}}
+  csnd.addEventListener('click',function(){
+    var on=csnd.getAttribute('aria-pressed')!=='true';
+    cvid.muted=!on; csnd.setAttribute('aria-pressed',String(on)); syncSoundLabel();
+    if(on){cortoWanted=true; cortoVisible=true; playCorto();}
+  });
+  cPicks.forEach(function(b){
+    b.addEventListener('click',function(){
+      if(b.getAttribute('aria-pressed')==='true')return;
+      cPicks.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+      cvid.poster=b.dataset.poster; cvid.src=b.dataset.src; cvid.currentTime=0; cortoWanted=true; syncCortoTitle(); playCorto();
+    });
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){ cortoVisible=e.isIntersecting; if(cortoVisible) playCorto(); else cvid.pause(); });},{threshold:.25}).observe(cvid);
+  } else { cortoVisible=true; playCorto(); }
 
   /* ---------- Reveal on scroll ---------- */
   var revealEls=document.querySelectorAll('.reveal, .timeline');
