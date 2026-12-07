@@ -229,7 +229,15 @@ h3{font:600 18px/1.3 var(--display);letter-spacing:-.015em;margin:0 0 8px}
 .preview video{width:100%;height:100%;object-fit:cover}
 .preview .phone-shade{height:24%}
 .preview .picker{width:max-content;max-width:100%;margin:18px auto 0}
+.preview [hidden]{display:none!important}
+.src-tabs{display:flex;gap:2px;width:max-content;max-width:100%;margin:0 auto 16px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--s1)}
+.src-tabs button{border:0;background:none;color:var(--muted);font:500 11.5px/1 var(--mono);letter-spacing:.02em;padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.src-tabs button[aria-pressed="true"]{background:var(--s3);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+.src-tabs button:not([aria-pressed="true"]):hover{color:var(--text)}
+@media (max-width:380px){.src-tabs button{padding:8px 9px;font-size:10.5px;letter-spacing:0}}
 .preview-credit{margin:12px auto 0;max-width:300px;text-align:center;font:500 11.5px/1.55 var(--mono);color:var(--dim)}
+.preview-credit a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.preview-credit a:hover{color:var(--text)}
 
 .info-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .info-list li{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -682,14 +690,18 @@ footer a:hover{color:var(--text)}
 
     <div class="corto-grid">
       <div class="preview reveal" id="cortoPreview">
+        <div class="src-tabs" role="group" data-aria-es="Elegir fuente de los clips" data-aria-en="Choose clip source" aria-label="Elegir fuente de los clips">
+          <button type="button" aria-pressed="true" data-group="salud"><span lang="es">Podcast de salud</span><span lang="en">Health podcast</span></button>
+          <button type="button" aria-pressed="false" data-group="nasa"><span lang="es">Entrevista NASA</span><span lang="en">NASA interview</span></button>
+        </div>
         <div class="phone">
           <div class="phone-screen">
-            <video id="cortoVideo" muted loop playsinline preload="metadata" poster="media/corto/nasa_dormir.jpg" src="media/corto/nasa_dormir.mp4" data-aria-es="Clip de muestra generado con Corto" data-aria-en="Sample clip generated with Corto" aria-label="Clip de muestra generado con Corto"></video>
+            <video id="cortoVideo" muted loop playsinline preload="metadata" poster="media/corto/salud_azucar.jpg" src="media/corto/salud_azucar.mp4" data-aria-es="Clip de muestra generado con Corto" data-aria-en="Sample clip generated with Corto" aria-label="Clip de muestra generado con Corto"></video>
             <div class="phone-shade"></div>
             <div class="phone-island" aria-hidden="true"></div>
             <div class="phone-meta">
-              <strong id="cortoTitle">Así se duerme en el espacio</strong>
-              <span id="cortoMeta">Corto · 0:34 · 9:16</span>
+              <strong id="cortoTitle">Lo que el azúcar le hace a tus arterias</strong>
+              <span id="cortoMeta">Corto · 0:38 · 9:16</span>
             </div>
             <button class="sound" id="cortoSound" type="button" aria-pressed="false" aria-label="Activar sonido">
               <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
@@ -697,12 +709,18 @@ footer a:hover{color:var(--text)}
             </button>
           </div>
         </div>
-        <div class="picker" id="cortoPicker" role="group" data-aria-es="Elegir clip de muestra" data-aria-en="Choose sample clip" aria-label="Elegir clip de muestra">
-          <button type="button" aria-pressed="true" data-src="media/corto/nasa_dormir.mp4" data-poster="media/corto/nasa_dormir.jpg" data-es="Así se duerme en el espacio" data-en="How you sleep in space" data-dur="0:34"><img src="media/corto/nasa_dormir.jpg" alt=""><span lang="es">Dormir</span><span lang="en">Sleep</span></button>
+        <div class="picker corto-picker" data-group="salud" role="group" data-aria-es="Elegir clip del podcast de salud" data-aria-en="Choose health podcast clip" aria-label="Elegir clip del podcast de salud">
+          <button type="button" aria-pressed="true" data-src="media/corto/salud_azucar.mp4" data-poster="media/corto/salud_azucar.jpg" data-es="Lo que el azúcar le hace a tus arterias" data-en="What sugar does to your arteries" data-dur="0:38"><img src="media/corto/salud_azucar.jpg" alt=""><span lang="es">Azúcar</span><span lang="en">Sugar</span></button>
+          <button type="button" aria-pressed="false" data-src="media/corto/salud_ejercicio.mp4" data-poster="media/corto/salud_ejercicio.jpg" data-es="Piensa en 4 amigos: uno morirá antes" data-en="Think of 4 friends: one will die first" data-dur="0:33"><img src="media/corto/salud_ejercicio.jpg" alt=""><span lang="es">Ejercicio</span><span lang="en">Exercise</span></button>
+          <button type="button" aria-pressed="false" data-src="media/corto/salud_barbacoa.mp4" data-poster="media/corto/salud_barbacoa.jpg" data-es="¿La carne produce cáncer? Responde el médico" data-en="Does meat cause cancer? A doctor answers" data-dur="0:32"><img src="media/corto/salud_barbacoa.jpg" alt=""><span lang="es">Barbacoa</span><span lang="en">BBQ</span></button>
+        </div>
+        <div class="picker corto-picker" data-group="nasa" hidden role="group" data-aria-es="Elegir clip de la entrevista de NASA" data-aria-en="Choose NASA interview clip" aria-label="Elegir clip de la entrevista de NASA">
+          <button type="button" aria-pressed="false" data-src="media/corto/nasa_dormir.mp4" data-poster="media/corto/nasa_dormir.jpg" data-es="Así se duerme en el espacio" data-en="How you sleep in space" data-dur="0:34"><img src="media/corto/nasa_dormir.jpg" alt=""><span lang="es">Dormir</span><span lang="en">Sleep</span></button>
           <button type="button" aria-pressed="false" data-src="media/corto/nasa_familia.mp4" data-poster="media/corto/nasa_familia.jpg" data-es="Una familia a 400 km de la Tierra" data-en="A family 400 km above Earth" data-dur="0:37"><img src="media/corto/nasa_familia.jpg" alt=""><span lang="es">Familia</span><span lang="en">Family</span></button>
           <button type="button" aria-pressed="false" data-src="media/corto/nasa_marte.mp4" data-poster="media/corto/nasa_marte.jpg" data-es="La radiación rumbo a la Luna y Marte" data-en="Radiation on the way to the Moon and Mars" data-dur="0:40"><img src="media/corto/nasa_marte.jpg" alt=""><span lang="es">Marte</span><span lang="en">Mars</span></button>
         </div>
-        <p class="preview-credit"><span lang="es">Generado automáticamente con Corto. Fuente: NASA, entrevista en español con el astronauta Frank Rubio.</span><span lang="en">Generated automatically with Corto. Source: NASA, Spanish-language interview with astronaut Frank Rubio.</span></p>
+        <p class="preview-credit" data-group="salud"><span lang="es">Generado automáticamente con Corto. Fuente: <a href="https://www.youtube.com/watch?v=MktrLIFInas" target="_blank" rel="noopener">Zoom Out Podcast</a>, episodio con el Dr. Vicente Mera (<a href="https://creativecommons.org/licenses/by/3.0/deed.es" target="_blank" rel="noopener">CC BY 3.0</a>); recortado y subtitulado.</span><span lang="en">Generated automatically with Corto. Source: <a href="https://www.youtube.com/watch?v=MktrLIFInas" target="_blank" rel="noopener">Zoom Out Podcast</a>, episode with Dr. Vicente Mera (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>); cut and captioned.</span></p>
+        <p class="preview-credit" data-group="nasa" hidden><span lang="es">Generado automáticamente con Corto. Fuente: NASA, entrevista en español con el astronauta Frank Rubio.</span><span lang="en">Generated automatically with Corto. Source: NASA, Spanish-language interview with astronaut Frank Rubio.</span></p>
       </div>
 
       <div class="reveal d1">
@@ -722,7 +740,7 @@ footer a:hover{color:var(--text)}
 
     <p class="footnote reveal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
-      <span><span lang="es">Solo se procesa contenido de creadores que lo autorizan, y cada clip pasa por revisión antes de publicarse. Los clips de muestra usan material público de NASA con fines demostrativos; NASA no patrocina ni respalda este trabajo.</span><span lang="en">Only content from creators who allow it is processed, and every clip is reviewed before it is published. The sample clips use public NASA footage for demonstration purposes; NASA does not sponsor or endorse this work.</span></span>
+      <span><span lang="es">Solo se procesa contenido de creadores que lo autorizan, y cada clip pasa por revisión antes de publicarse. Los clips de muestra usan, con fines demostrativos, un episodio de Zoom Out Podcast publicado con licencia CC BY y material público de NASA; ni Zoom Out Podcast ni NASA patrocinan ni respaldan este trabajo.</span><span lang="en">Only content from creators who allow it is processed, and every clip is reviewed before it is published. For demonstration purposes, the sample clips use a Zoom Out Podcast episode released under a CC BY license and public NASA footage; neither Zoom Out Podcast nor NASA sponsors or endorses this work.</span></span>
     </p>
   </div>
 </section>
@@ -1189,19 +1207,28 @@ footer a:hover{color:var(--text)}
 
   /* ---------- Corto sample clips ---------- */
   var cortoWanted=!reduce, cortoVisible=false;
-  var cPicks=document.querySelectorAll('#cortoPicker button');
+  var cPicks=document.querySelectorAll('.corto-picker button'), cTabs=document.querySelectorAll('.src-tabs button');
   function playCorto(){ if(cortoWanted&&cortoVisible&&!lbOpen){var p=cvid.play(); if(p&&p.catch)p.catch(function(){});} }
-  function syncCortoTitle(){var cur=document.querySelector('#cortoPicker button[aria-pressed="true"]'); if(cur){cTitle.textContent=cur.dataset[L]; cMeta.textContent='Corto · '+cur.dataset.dur+' · 9:16';}}
+  function syncCortoTitle(){var cur=document.querySelector('.corto-picker button[aria-pressed="true"]'); if(cur){cTitle.textContent=cur.dataset[L]; cMeta.textContent='Corto · '+cur.dataset.dur+' · 9:16';}}
   csnd.addEventListener('click',function(){
     var on=csnd.getAttribute('aria-pressed')!=='true';
     cvid.muted=!on; csnd.setAttribute('aria-pressed',String(on)); syncSoundLabel();
     if(on){cortoWanted=true; cortoVisible=true; playCorto();}
   });
+  function loadCorto(b){
+    cPicks.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+    cvid.poster=b.dataset.poster; cvid.src=b.dataset.src; cvid.currentTime=0; cortoWanted=true; syncCortoTitle(); playCorto();
+  }
   cPicks.forEach(function(b){
-    b.addEventListener('click',function(){
-      if(b.getAttribute('aria-pressed')==='true')return;
-      cPicks.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
-      cvid.poster=b.dataset.poster; cvid.src=b.dataset.src; cvid.currentTime=0; cortoWanted=true; syncCortoTitle(); playCorto();
+    b.addEventListener('click',function(){ if(b.getAttribute('aria-pressed')!=='true') loadCorto(b); });
+  });
+  cTabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      if(t.getAttribute('aria-pressed')==='true')return;
+      var g=t.dataset.group;
+      cTabs.forEach(function(o){o.setAttribute('aria-pressed',String(o===t));});
+      document.querySelectorAll('#cortoPreview .corto-picker, #cortoPreview .preview-credit').forEach(function(el){el.hidden=el.dataset.group!==g;});
+      loadCorto(document.querySelector('.corto-picker[data-group="'+g+'"] button'));
     });
   });
   if('IntersectionObserver' in window){
